@@ -486,12 +486,12 @@
 <script>
 /* ── 날짜 상수·환율 ─────────────────────────────────────── */
 // 데이터 기준일 6종 — 서로 독립적으로 관리(각 커밋은 해당하는 ASOF_*만 갱신, 나머지는 건드리지 않는다).
-const ASOF_PRICE = "2026-11-28";   // 가격 스캔(MCP 가격만 빠르게) 마지막 갱신일
-const ASOF_STOCK = "2026-11-28";   // 브라우저 잔여 실측(요청 시에만 2주치) 마지막 갱신일
+const ASOF_PRICE = "2026-12-02";   // 가격 스캔(MCP 가격만 빠르게) 마지막 갱신일
+const ASOF_STOCK = "2026-12-02";   // 브라우저 잔여 실측(요청 시에만 2주치) 마지막 갱신일
 const ASOF_EVENT = "2026-11-09";   // 이벤트 캘린더(EVENTS/POKER_EVENTS/POKER_BANDS) 마지막 점검일
-const ASOF_AGODA = "2026-11-28";   // 아고다 2곳(고고·인천공항게하) 가격 스캔 마지막 갱신일
-const ASOF_AGODA_STOCK = "2026-11-28";   // 아고다 2곳(고고·인천공항게하) 잔여(2인 독립실 최저가 요금제 기준) 브라우저 실측 마지막 갱신일. 자유입력(AGODA_AVAIL)으로 언제든 덮어쓸 수 있음.
-const ASOF_OURS_FAR = "2026-12-01";   // 12·1월 우리 현황(부킹 캘린더 캡처) 마지막 갱신일 — ASOF_OURS(11월 매일)와 독립
+const ASOF_AGODA = "2026-12-02";   // 아고다 2곳(고고·인천공항게하) 가격 스캔 마지막 갱신일
+const ASOF_AGODA_STOCK = "2026-12-02";   // 아고다 2곳(고고·인천공항게하) 잔여(2인 독립실 최저가 요금제 기준) 브라우저 실측 마지막 갱신일. 자유입력(AGODA_AVAIL)으로 언제든 덮어쓸 수 있음.
+const ASOF_OURS_FAR = "2026-12-02";   // 12·1월 우리 현황(부킹 캘린더 캡처) 마지막 갱신일 — ASOF_OURS(11월 매일)와 독립
 const ASOF_FAR = "2026-11-23";     // 12·1월 경쟁사 주간 기준선(매주 월요일 아침 12/1~1/31 전수 스캔) 마지막 갱신일 — 위 6종과 독립
 // 매일 스캔 범위 끝 — 아침·저녁 경쟁사·우리 스캔·결정표는 이 날까지. 그 뒤는 ASOF_FAR 주간 기준선.
 //   2026-10-28 11/30으로 시작 → 2026-12-01 12/31로 연장(12월부터 매일 스캔이 12월 숙박일을 다루므로 — 11/30이면 12/1 결정표가 비어 버림).
@@ -501,7 +501,7 @@ const SCAN_END = "2026-12-31";
 //   신규 숙소는 추가하지 않는다(사용자 결정 2026-11-13).
 const UNLISTED = {
   gd:   {since:"2026-11-13", how:"리다이렉트", plat:"부킹"},   // 숙소 페이지 → 검색결과(closed_msg), MCP 결과에도 없음
-  gogo: {since:"2026-11-11", how:"404",       plat:"아고다"},  // 숙소 페이지 pagenotfound, 검색 결과에 없음(자동완성만 남음)
+  // gogo(아고다 고고하우스): 11/11~12/1 404로 조회불가 → 복귀 12/2(직접 URL 정상·시작가 표시). 그 사이 스냅샷 칸은 {unlisted:true}로 남아 있음
   as:   {since:"2026-11-09", how:"예약불가",   plat:"부킹"}    // 페이지는 있으나 "예약하실 수 없습니다"로 전 날짜 예약 불가
 };
 // 스냅샷 칸이 조회불가인지 — 칸 자체가 {unlisted:true}이거나, 스캔일(day)이 UNLISTED since 이후
@@ -509,7 +509,7 @@ function unlIn(s,k,day){ return !!((s && s[k] && s[k].unlisted) || (UNLISTED[k] 
 function unlTag(k){ const u=UNLISTED[k]; return u ? '조회불가 '+mdShort(u.since)+'~' : ''; }
 function unlTitle(k){ const u=UNLISTED[k]; return u.plat+'에서 숙소가 조회되지 않음('+u.how+') — '+mdShort(u.since)+'부터. 만실·미확인과 다른 상태(시장에서 빠진 공급)'; }
 function unlCell(k){ return '<span class="unl" title="'+unlTitle(k)+'">'+unlTag(k)+'</span>'; }
-const ASOF_OURS = "2026-11-28";    // 우리 숙소(TRACK[*].our) 잔여·현재가 마지막 갱신일(Sirvoy 실재고/스크린샷 기준)
+const ASOF_OURS = "2026-12-02";    // 우리 숙소(TRACK[*].our) 잔여·현재가 마지막 갱신일(Sirvoy 실재고/스크린샷 기준)
 // 실제가(손님 결제가) — 2단 할인(2026-10-29, 단일 20%·netRate 대체): 체크인까지 D=0~3일 ×0.75, D≥4 ×0.80.
 // D는 공용 날짜 함수 dISO()(연도 처리 포함)로 오늘(TODAY_KST) 기준 계산.
 const DISC_EARLY = 0.20, DISC_LATE = 0.25, DISC_LATE_D = 3;
@@ -647,25 +647,25 @@ const TRACK = {
   /* 12월: 주간 기준선(ASOF_FAR, 매주 월요일 아침 갱신 — 2026-11-02 첫 정기 스캔, 그 전 10-28은 1회성) — 부킹 브라우저 실측(게하·굿데이·휴 객실유형별 잔여 합, Genius 행은 표시가÷0.9·MCP 대조, 휴 드롭다운 상한 10이면 approx).
      베웨=가격만(r:"na"). 에어포트스테이=부킹 "현재 예약 불가"라 미확인(r:"na"). 우리(our)=부킹 캘린더 11/2 캡처(ASOF_OURS_FAR, OUR_SNAPS["2026-11-02"]와 같은 값). */
   "12/1": {dow:"화",t:"wkdy", comp:{gh:{p:72450,n:10},gd:{unlisted:true},hu:{p:120000,n:22,approx:true},bw:{p:142100,r:"na"},as:{unlisted:true}}, our:{ourN:9,cur:100000}},
-  "12/2": {dow:"수",t:"wkdy", comp:{gh:{p:72450,n:7},gd:{unlisted:true},hu:{p:120000,n:19,approx:true},bw:{p:133000,r:"na"},as:{unlisted:true}}, our:{ourN:10,cur:100000}},
-  "12/3": {dow:"목",t:"wkdy", comp:{gh:{p:72450,n:10},gd:{unlisted:true},hu:{p:120000,n:21,approx:true},bw:{p:172550,r:"na"},as:{unlisted:true}}, our:{ourN:7,cur:120000,priceNote:"11/28 확인 100,000→120,000(변경일 모름)"}},
-  "12/4": {dow:"금",t:"wknd", comp:{gh:{p:135000,n:8},gd:{unlisted:true},hu:{p:180000,n:20,approx:true},bw:{p:226100,r:"na"},as:{unlisted:true}}, our:{ourN:12,cur:130000,priceNote:"12/1 확인 200,000→130,000(변경일 모름)"}},
-  "12/5": {dow:"토",t:"wknd", comp:{gh:{p:135000,n:1},gd:{unlisted:true},hu:{p:200000,n:1},bw:{p:237150,r:"na"},as:{unlisted:true}}, our:{ourN:10,cur:200000,priceNote:"11/25 확인 200,000 유지"}},
-  "12/6": {dow:"일",t:"wknd", comp:{gh:{p:75600,n:5},gd:{unlisted:true},hu:{p:140000,n:16,approx:true},bw:{p:142100,r:"na"},as:{unlisted:true}}, our:{ourN:12,cur:120000,priceNote:"11/28 확인 150,000→120,000(변경일 모름)"}},
-  "12/7": {dow:"월",t:"wkdy", comp:{gh:{p:75600,n:8},gd:{unlisted:true},hu:{p:120000,n:24,approx:true},bw:{p:124600,r:"na"},as:{unlisted:true}}, our:{ourN:13,cur:100000,priceNote:"12/1 확인 120,000→100,000(변경일 모름)"}},
-  "12/8": {dow:"화",t:"wkdy", comp:{gh:{p:75600,n:6},gd:{unlisted:true},hu:{p:120000,n:23,approx:true},bw:{p:124600,r:"na"},as:{unlisted:true}}, our:{ourN:13,cur:100000,priceNote:"12/1 확인 120,000→100,000(변경일 모름)"}},
-  "12/9": {dow:"수",t:"wkdy", comp:{gh:{p:75600,n:9},gd:{unlisted:true},hu:{p:120000,n:21,approx:true},bw:{p:124600,r:"na"},as:{unlisted:true}}, our:{ourN:11,cur:100000,priceNote:"12/1 확인 120,000→100,000(변경일 모름)"}},
-  "12/10": {dow:"목",t:"wkdy", comp:{gh:{p:75600,n:3},gd:{unlisted:true},hu:{p:120000,n:22,approx:true},bw:{p:172550,r:"na"},as:{unlisted:true}}, our:{ourN:10,cur:120000,priceNote:"11/28 확인 150,000→120,000(변경일 모름)"}},
-  "12/11": {dow:"금",t:"wknd", comp:{gh:{p:130500,n:7},gd:{unlisted:true},hu:{p:180000,n:23,approx:true},bw:{p:215050,r:"na"},as:{unlisted:true}}, our:{ourN:13,cur:180000,priceNote:"12/1 확인 250,000→180,000(변경일 모름)"}},
-  "12/12": {dow:"토",t:"wknd", comp:{gh:{p:130500,n:7},gd:{unlisted:true},hu:{p:200000,n:10},bw:{p:247350,r:"na"},as:{unlisted:true}}, our:{ourN:13,cur:200000,priceNote:"12/1 확인 250,000→200,000(변경일 모름)"}},
-  "12/13": {dow:"일",t:"wknd", comp:{gh:{p:69300,n:9},gd:{unlisted:true},hu:{p:120000,n:20,approx:true},bw:{p:161288,r:"na"},as:{unlisted:true}}, our:{ourN:12,cur:120000,priceNote:"12/1 확인 150,000→120,000(변경일 모름)"}},
-  "12/14": {dow:"월",t:"wkdy", comp:{gh:{p:81900,n:9},gd:{unlisted:true},hu:{p:120000,n:26,approx:true},bw:{p:150535,r:"na"},as:{unlisted:true}}, our:{ourN:12,cur:120000}},
-  "12/15": {dow:"화",t:"wkdy", comp:{gh:{p:81900,n:11},gd:{unlisted:true},hu:{p:120000,n:22,approx:true},bw:{p:150535,r:"na"},as:{unlisted:true}}, our:{ourN:13,cur:120000}},
-  "12/16": {dow:"수",t:"wkdy", comp:{gh:{p:81900,n:10},gd:{unlisted:true},hu:{p:120000,n:22,approx:true},bw:{p:150535,r:"na"},as:{unlisted:true}}, our:{ourN:10,cur:120000}},
-  "12/17": {dow:"목",t:"wkdy", comp:{gh:{p:81900,n:10},gd:{unlisted:true},hu:{p:120000,n:23,approx:true},bw:{p:150535,r:"na"},as:{unlisted:true}}, our:{ourN:12,cur:120000}},
-  "12/18": {dow:"금",t:"wknd", comp:{gh:{p:130500,n:7},gd:{unlisted:true},hu:{p:200000,n:25,approx:true},bw:{p:193545,r:"na"},as:{unlisted:true}}, our:{ourN:13,cur:150000,priceNote:"12/1 가격 재설정 386,000→150,000"}},
+  "12/2": {dow:"수",t:"wkdy", comp:{gh:{p:72450,n:7},gd:{unlisted:true},hu:{p:120000,n:18,approx:true},bw:{p:140250,r:"na"},as:{unlisted:true}}, our:{ourN:8,cur:90000,priceNote:"12/2 확인 100,000→90,000(변경일 모름)"}},
+  "12/3": {dow:"목",t:"wkdy", comp:{gh:{p:72450,n:9},gd:{unlisted:true},hu:{p:120000,n:21,approx:true},bw:{p:172550,r:"na"},as:{unlisted:true}}, our:{ourN:4,cur:130000,priceNote:"12/2 확인 120,000→130,000(변경일 모름)"}},
+  "12/4": {dow:"금",t:"wknd", comp:{gh:{p:135000,n:7},gd:{unlisted:true},hu:{p:160000,n:17},bw:{p:226100,r:"na"},as:{unlisted:true}}, our:{ourN:9,cur:130000,priceNote:"12/1 확인 200,000→130,000(변경일 모름)"}},
+  "12/5": {dow:"토",t:"wknd", comp:{gh:{p:null,r:"so"},gd:{unlisted:true},hu:{p:180000,n:5},bw:{p:290700,r:"na"},as:{unlisted:true}}, our:{ourN:8,cur:170000,priceNote:"12/2 확인 200,000→170,000(변경일 모름)"}},
+  "12/6": {dow:"일",t:"wknd", comp:{gh:{p:75600,n:5},gd:{unlisted:true},hu:{p:120000,n:16,approx:true},bw:{p:183600,r:"na"},as:{unlisted:true}}, our:{ourN:8,cur:100008,priceNote:"12/2 확인 120,000→100,008(변경일 모름) — 입력 오타 의심(100,000?) — Dennis 확인 필요"}},
+  "12/7": {dow:"월",t:"wkdy", comp:{gh:{p:75600,n:8},gd:{unlisted:true},hu:{p:120000,n:22,approx:true},bw:{p:151300,r:"na"},as:{unlisted:true}}, our:{ourN:13,cur:100000,priceNote:"12/1 확인 120,000→100,000(변경일 모름)"}},
+  "12/8": {dow:"화",t:"wkdy", comp:{gh:{p:75600,n:6},gd:{unlisted:true},hu:{p:120000,n:21,approx:true},bw:{p:151300,r:"na"},as:{unlisted:true}}, our:{ourN:12,cur:100000,priceNote:"12/1 확인 120,000→100,000(변경일 모름)"}},
+  "12/9": {dow:"수",t:"wkdy", comp:{gh:{p:75600,n:9},gd:{unlisted:true},hu:{p:120000,n:21,approx:true},bw:{p:151300,r:"na"},as:{unlisted:true}}, our:{ourN:11,cur:100000,priceNote:"12/1 확인 120,000→100,000(변경일 모름)"}},
+  "12/10": {dow:"목",t:"wkdy", comp:{gh:{p:75600,n:3},gd:{unlisted:true},hu:{p:120000,n:20,approx:true},bw:{p:172550,r:"na"},as:{unlisted:true}}, our:{ourN:10,cur:120000,priceNote:"11/28 확인 150,000→120,000(변경일 모름)"}},
+  "12/11": {dow:"금",t:"wknd", comp:{gh:{p:130500,n:7},gd:{unlisted:true},hu:{p:180000,n:23,approx:true},bw:{p:215050,r:"na"},as:{unlisted:true}}, our:{ourN:12,cur:180000,priceNote:"12/1 확인 250,000→180,000(변경일 모름)"}},
+  "12/12": {dow:"토",t:"wknd", comp:{gh:{p:130500,n:7},gd:{unlisted:true},hu:{p:200000,n:9},bw:{p:215050,r:"na"},as:{unlisted:true}}, our:{ourN:11,cur:200000,priceNote:"12/1 확인 250,000→200,000(변경일 모름)"}},
+  "12/13": {dow:"일",t:"wknd", comp:{gh:{p:75600,n:8},gd:{unlisted:true},hu:{p:120000,n:21,approx:true},bw:{p:161500,r:"na"},as:{unlisted:true}}, our:{ourN:11,cur:120000,priceNote:"12/1 확인 150,000→120,000(변경일 모름)"}},
+  "12/14": {dow:"월",t:"wkdy", comp:{gh:{p:75600,n:9},gd:{unlisted:true},hu:{p:120000,n:25,approx:true},bw:{p:151300,r:"na"},as:{unlisted:true}}, our:{ourN:12,cur:120000}},
+  "12/15": {dow:"화",t:"wkdy", comp:{gh:{p:75600,n:9},gd:{unlisted:true},hu:{p:120000,n:22,approx:true},bw:{p:151300,r:"na"},as:{unlisted:true}}, our:{ourN:13,cur:120000}},
+  "12/16": {dow:"수",t:"wkdy", comp:{gh:{p:75600,n:9},gd:{unlisted:true},hu:{p:120000,n:21,approx:true},bw:{p:151300,r:"na"},as:{unlisted:true}}, our:{ourN:10,cur:120000}},
+  "12/17": {dow:"목",t:"wkdy", comp:{gh:{p:81900,n:10},gd:{unlisted:true},hu:{p:120000,n:23,approx:true},bw:{p:150535,r:"na"},as:{unlisted:true}}, our:{ourN:11,cur:120000}},
+  "12/18": {dow:"금",t:"wknd", comp:{gh:{p:130500,n:7},gd:{unlisted:true},hu:{p:200000,n:25,approx:true},bw:{p:193545,r:"na"},as:{unlisted:true}}, our:{ourN:12,cur:150000,priceNote:"12/1 가격 재설정 386,000→150,000"}},
   "12/19": {dow:"토",t:"wknd", comp:{gh:{p:130500,n:9},gd:{unlisted:true},hu:{p:250000,n:15,approx:true},bw:{p:247308,r:"na"},as:{unlisted:true}}, our:{ourN:13,cur:200000,priceNote:"12/1 가격 재설정 386,000→200,000"}},
-  "12/20": {dow:"일",t:"wknd", comp:{gh:{p:69300,n:4},gd:{unlisted:true},hu:{p:140000,n:11},bw:{p:161288,r:"na"},as:{unlisted:true}}, our:{ourN:11,cur:120000,priceNote:"12/1 가격 재설정 386,000→120,000"}},
+  "12/20": {dow:"일",t:"wknd", comp:{gh:{p:69300,n:4},gd:{unlisted:true},hu:{p:140000,n:11},bw:{p:161288,r:"na"},as:{unlisted:true}}, our:{ourN:10,cur:120000,priceNote:"12/1 가격 재설정 386,000→120,000"}},
   "12/21": {dow:"월",t:"wkdy", comp:{gh:{p:81900,n:6},gd:{unlisted:true},hu:{p:120000,n:22,approx:true},bw:{p:150535,r:"na"},as:{unlisted:true}}, our:{ourN:13,cur:150000,priceNote:"12/1 가격 재설정 286,000→150,000"}},
   "12/22": {dow:"화",t:"wkdy", comp:{gh:{p:81900,n:9},gd:{unlisted:true},hu:{p:120000,n:23,approx:true},bw:{p:150535,r:"na"},as:{unlisted:true}}, our:{ourN:13,cur:150000,priceNote:"12/1 가격 재설정 286,000→150,000"}},
   "12/23": {dow:"수",t:"wkdy", comp:{gh:{p:81900,n:9},gd:{unlisted:true},hu:{p:140000,n:22,approx:true},bw:{p:150535,r:"na"},as:{unlisted:true}}, our:{ourN:13,cur:150000,priceNote:"12/1 가격 재설정 286,000→150,000"}},
@@ -676,7 +676,7 @@ const TRACK = {
   "12/28": {dow:"월",t:"wkdy", comp:{gh:{p:81900,n:6},gd:{unlisted:true},hu:{p:120000,n:22,approx:true},bw:{p:172040,r:"na"},as:{unlisted:true}}, our:{ourN:13,cur:150000,priceNote:"12/1 가격 재설정 286,000→150,000"}},
   "12/29": {dow:"화",t:"wkdy", comp:{gh:{p:81900,n:2},gd:{unlisted:true},hu:{p:120000,n:21,approx:true},bw:{p:172040,r:"na"},as:{unlisted:true}}, our:{ourN:13,cur:150000,priceNote:"12/1 가격 재설정 286,000→150,000"}},
   "12/30": {dow:"수",t:"wkdy", comp:{gh:{p:81900,n:2},gd:{unlisted:true},hu:{p:160000,n:23,approx:true},bw:{p:172040,r:"na"},as:{unlisted:true}}, our:{ourN:13,cur:150000,priceNote:"12/1 가격 재설정 286,000→150,000"}},
-  "12/31": {dow:"목",t:"wkdy", comp:{gh:{p:94500,n:4},gd:{unlisted:true},hu:{p:180000,n:17,approx:true},bw:{p:193545,r:"na"},as:{unlisted:true}}, our:{ourN:13,cur:286000,priceNote:"실판매가 — 12/25 예약 들어옴"}},
+  "12/31": {dow:"목",t:"wkdy", comp:{gh:{p:94500,n:4},gd:{unlisted:true},hu:{p:180000,n:17,approx:true},bw:{p:193545,r:"na"},as:{unlisted:true}}, our:{ourN:13,cur:300000,priceNote:"12/2 첫 확인 286,000→300,000(12/31은 11/28 이후 캡처에서 잘려 있었음)"}},
   /* 1월(2027) — 경쟁사는 12월과 같은 주간 기준선(ASOF_FAR). 우리(our)=부킹 캘린더 11/2 캡처(ASOF_OURS_FAR). 요일은 2027년 달력. */
   "1/1": {dow:"금",t:"wknd", comp:{gh:{p:180000,n:4},gd:{unlisted:true},hu:{p:180000,n:16,approx:true},bw:{p:null,r:"so"},as:{unlisted:true}}, our:{ourN:12,cur:250000}},
   "1/2": {dow:"토",t:"wknd", comp:{gh:{p:180000,n:2},gd:{unlisted:true},hu:{p:180000,n:16},bw:{p:193545,r:"na"},as:{unlisted:true}}, our:{ourN:12,cur:250000}},
@@ -803,21 +803,21 @@ const AGODA_COMP = {
   "11/30": {gogo:{unlisted:true}, icngh:{p:46389}},
   /* 12·1월: 주간 기준선(ASOF_FAR, 아고다 iframe 실측, 최저가·만실). */
   "12/1": {gogo:{unlisted:true}, icngh:{p:43058}},
-  "12/2": {gogo:{unlisted:true}, icngh:{p:45278}},
-  "12/3": {gogo:{unlisted:true}, icngh:{p:null,r:"so"}},
-  "12/4": {gogo:{unlisted:true}, icngh:{p:97592}},
-  "12/5": {gogo:{unlisted:true}, icngh:{p:null,r:"so"}},
-  "12/6": {gogo:{unlisted:true}, icngh:{p:null,r:"so"}},
-  "12/7": {gogo:{unlisted:true}, icngh:{p:55124}},
-  "12/8": {gogo:{unlisted:true}, icngh:{p:57679}},
-  "12/9": {gogo:{unlisted:true}, icngh:{p:null,r:"so"}},
-  "12/10": {gogo:{unlisted:true}, icngh:{p:null,r:"so"}},
-  "12/11": {gogo:{unlisted:true}, icngh:{p:92066}},
-  "12/12": {gogo:{unlisted:true}, icngh:{p:114973}},
-  "12/13": {gogo:{unlisted:true}, icngh:{p:54711}},
-  "12/14": {gogo:{unlisted:true}, icngh:{p:null,r:"so"}},
-  "12/15": {gogo:{unlisted:true}, icngh:{p:null,r:"so"}},
-  "12/16": {gogo:{unlisted:true}, icngh:{p:null,r:"so"}},
+  "12/2": {gogo:{p:48564}, icngh:{p:null,r:"so"}},
+  "12/3": {gogo:{p:48909}, icngh:{p:null,r:"so"}},
+  "12/4": {gogo:{p:82002}, icngh:{p:null,r:"so"}},
+  "12/5": {gogo:{p:null,r:"so"}, icngh:{p:null,r:"so"}},
+  "12/6": {gogo:{p:72147}, icngh:{p:null,r:"so"}},
+  "12/7": {gogo:{p:66636}, icngh:{p:54380}},
+  "12/8": {gogo:{p:71181}, icngh:{p:59429}},
+  "12/9": {gogo:{p:66455}, icngh:{p:null,r:"so"}},
+  "12/10": {gogo:{p:54145}, icngh:{p:null,r:"so"}},
+  "12/11": {gogo:{p:92727}, icngh:{p:90744}},
+  "12/12": {gogo:{p:97552}, icngh:{p:null,r:"so"}},
+  "12/13": {gogo:{p:70091}, icngh:{p:null,r:"so"}},
+  "12/14": {gogo:{p:67210}, icngh:{p:null,r:"so"}},
+  "12/15": {gogo:{p:63000}, icngh:{p:null,r:"so"}},
+  "12/16": {gogo:{p:70211}, icngh:{p:null,r:"so"}},
   "12/17": {gogo:{unlisted:true}, icngh:{p:54628}},
   "12/18": {gogo:{unlisted:true}, icngh:{p:91199}},
   "12/19": {gogo:{unlisted:true}, icngh:{p:109752}},
@@ -1154,13 +1154,17 @@ function pmView(md){   // {comp, ag, our, key, changes[]} 또는 null
   return v;
 }
 // 경쟁사 칸 — 조회불가 숙소(UNLISTED, 숙박일이 since 이후)는 가격·잔여 대신 회색 "조회불가 M/D~"
+// 복귀한 숙소(UNLISTED에서 빠짐)의 옛 {unlisted:true} 칸 = 복귀 후 아직 안 잰 날 → 데이터 없음("-")으로 본다
+function unlStale(c,k){ return (c && c.unlisted && !UNLISTED[k]) ? null : c; }
 function bkTd(c,k,md,iso,avail){
   if(UNLISTED[k] && iso>=UNLISTED[k].since) return '<td class="bkc">'+unlCell(k)+'</td>';
-  return '<td class="bkc">'+compCellSimple(c[k],k,md)+(avail?bookAvailCell(c[k],k,md):'')+'</td>';
+  const v=unlStale(c[k],k);
+  return '<td class="bkc">'+compCellSimple(v,k,md)+(avail?bookAvailCell(v,k,md):'')+'</td>';
 }
 function agTd(ag,k,md,iso){
   if(UNLISTED[k] && iso>=UNLISTED[k].since) return '<td class="agc">'+unlCell(k)+'</td>';
-  return '<td class="agc">'+agodaPriceCell(ag[k],k,md)+agodaAvailCell(ag[k],k,md)+'</td>';
+  const v=unlStale(ag[k],k);
+  return '<td class="agc">'+agodaPriceCell(v,k,md)+agodaAvailCell(v,k,md)+'</td>';
 }
 /* 월별 가격표 행 — 날짜|게하|굿데이|호텔휴|베웨|에어포트스테이|고고|인천공항게하|우리현재가|우리잔여|이벤트. TRACK에 데이터 없는 날도 "-"로 한 줄씩 렌더. */
 function buildMonthRow(md, iso){
@@ -3281,6 +3285,23 @@ const MKT_SNAPS = {
     "12/10": {gh:{p:75600,n:3}, gd:{unlisted:true}, as:{unlisted:true}, hu:{p:120000,n:22,approx:true}, bw:{p:172550}, gogo:{unlisted:true}, icngh:{p:null,so:true}},
     "12/11": {gh:{p:130500,n:7}, gd:{unlisted:true}, as:{unlisted:true}, hu:{p:180000,n:23,approx:true}, bw:{p:215050}, gogo:{unlisted:true}, icngh:{p:92066,so:false}},
     "12/12": {gh:{p:130500,n:7}, gd:{unlisted:true}, as:{unlisted:true}, hu:{p:200000,n:10}, bw:{p:247350}, gogo:{unlisted:true}, icngh:{p:114973,so:false}}
+  },
+"2026-12-02": {   // 12/2 아침 스캔(수) · 12/2~12/16(15일, YUURI 12/5·6, AJPC·이승철 12/11·12 포함), 1박·성인 2명. 직전 스캔 11/30 저녁(12/1 01시대, 약 1.4일). 게하·휴 브라우저 정밀 잔여(객실유형별 1회 합, 휴 드롭다운 상한 10이면 approx). 가격은 MCP 공개가 — 게하("Incheon Airport Stay GuesTel")·휴·베웨 15일 전부 MCP 대조(12/5 게하는 MCP·브라우저 모두 객실 없음=만실). 베웨 가격만(MCP). 조회불가 재확인: 굿데이 부킹 직접 URL → 검색결과 리다이렉트(closed_msg)·MCP unresolved / 에어포트스테이 "현재 저희 사이트에서 예약하실 수 없습니다"·MCP unresolved → 둘 다 unlisted 유지. 고고하우스 아고다 복귀 12/2 — 직접 URL이 404 대신 정상 숙소 페이지(시작가 표시)로 열림 → UNLISTED에서 제거, 15일 실측(12/5만 시작가 없음=만실). 아고다 인천공항게하 15일 실측(시작가 있으면 가격, 없으면 만실 — 12/2·12/4는 6초 대기로 재확인).
+    "12/2": {gh:{p:72450,n:7}, gd:{unlisted:true}, as:{unlisted:true}, hu:{p:120000,n:18,approx:true}, bw:{p:140250}, gogo:{p:48564,so:false}, icngh:{p:null,so:true}},
+    "12/3": {gh:{p:72450,n:9}, gd:{unlisted:true}, as:{unlisted:true}, hu:{p:120000,n:21,approx:true}, bw:{p:172550}, gogo:{p:48909,so:false}, icngh:{p:null,so:true}},
+    "12/4": {gh:{p:135000,n:7}, gd:{unlisted:true}, as:{unlisted:true}, hu:{p:160000,n:17}, bw:{p:226100}, gogo:{p:82002,so:false}, icngh:{p:null,so:true}},
+    "12/5": {gh:{p:null,n:0}, gd:{unlisted:true}, as:{unlisted:true}, hu:{p:180000,n:5}, bw:{p:290700}, gogo:{p:null,so:true}, icngh:{p:null,so:true}},
+    "12/6": {gh:{p:75600,n:5}, gd:{unlisted:true}, as:{unlisted:true}, hu:{p:120000,n:16,approx:true}, bw:{p:183600}, gogo:{p:72147,so:false}, icngh:{p:null,so:true}},
+    "12/7": {gh:{p:75600,n:8}, gd:{unlisted:true}, as:{unlisted:true}, hu:{p:120000,n:22,approx:true}, bw:{p:151300}, gogo:{p:66636,so:false}, icngh:{p:54380,so:false}},
+    "12/8": {gh:{p:75600,n:6}, gd:{unlisted:true}, as:{unlisted:true}, hu:{p:120000,n:21,approx:true}, bw:{p:151300}, gogo:{p:71181,so:false}, icngh:{p:59429,so:false}},
+    "12/9": {gh:{p:75600,n:9}, gd:{unlisted:true}, as:{unlisted:true}, hu:{p:120000,n:21,approx:true}, bw:{p:151300}, gogo:{p:66455,so:false}, icngh:{p:null,so:true}},
+    "12/10": {gh:{p:75600,n:3}, gd:{unlisted:true}, as:{unlisted:true}, hu:{p:120000,n:20,approx:true}, bw:{p:172550}, gogo:{p:54145,so:false}, icngh:{p:null,so:true}},
+    "12/11": {gh:{p:130500,n:7}, gd:{unlisted:true}, as:{unlisted:true}, hu:{p:180000,n:23,approx:true}, bw:{p:215050}, gogo:{p:92727,so:false}, icngh:{p:90744,so:false}},
+    "12/12": {gh:{p:130500,n:7}, gd:{unlisted:true}, as:{unlisted:true}, hu:{p:200000,n:9}, bw:{p:215050}, gogo:{p:97552,so:false}, icngh:{p:null,so:true}},
+    "12/13": {gh:{p:75600,n:8}, gd:{unlisted:true}, as:{unlisted:true}, hu:{p:120000,n:21,approx:true}, bw:{p:161500}, gogo:{p:70091,so:false}, icngh:{p:null,so:true}},
+    "12/14": {gh:{p:75600,n:9}, gd:{unlisted:true}, as:{unlisted:true}, hu:{p:120000,n:25,approx:true}, bw:{p:151300}, gogo:{p:67210,so:false}, icngh:{p:null,so:true}},
+    "12/15": {gh:{p:75600,n:9}, gd:{unlisted:true}, as:{unlisted:true}, hu:{p:120000,n:22,approx:true}, bw:{p:151300}, gogo:{p:63000,so:false}, icngh:{p:null,so:true}},
+    "12/16": {gh:{p:75600,n:9}, gd:{unlisted:true}, as:{unlisted:true}, hu:{p:120000,n:21,approx:true}, bw:{p:151300}, gogo:{p:70211,so:false}, icngh:{p:null,so:true}}
   }
 };
 /* 12·1월 주간 기준선 — SCAN_END 이후 숙박일은 매일 스캔 계산(결정표·오늘 판매·요약·저녁 반영)에 섞이지 않게 로드할 때 MKT_FAR로 옮긴다.
@@ -3643,6 +3664,16 @@ const OUR_SNAPS = {
     "12/22":{n:13,bk:0,oth:0,cur:286000,priceNote:"실판매가 — 12/25 예약 들어옴"}, "12/23":{n:13,bk:0,oth:0,cur:286000,priceNote:"실판매가 — 12/25 예약 들어옴"}, "12/24":{n:13,bk:0,oth:0,cur:286000,priceNote:"실판매가 — 12/25 예약 들어옴"}, "12/25":{n:12,bk:1,oth:0,cur:386000,priceNote:"실판매가 — 12/25 예약 들어옴"},
     "12/26":{n:12,bk:1,oth:0,cur:386000,priceNote:"실판매가 — 12/25 예약 들어옴",note:"bk 1 확인(11/25 캡처에서 가려져 null이던 값)"}, "12/27":{n:13,bk:0,oth:0,cur:386000,priceNote:"실판매가 — 12/25 예약 들어옴"}, "12/28":{n:13,bk:0,oth:0,cur:286000,priceNote:"실판매가 — 12/25 예약 들어옴"}, "12/29":{n:13,bk:0,oth:0,cur:286000,priceNote:"실판매가 — 12/25 예약 들어옴"},
     "12/30":{n:13,bk:0,oth:0,cur:286000,priceNote:"실판매가 — 12/25 예약 들어옴"}, "12/31":{n:13,bk:0,oth:0,cur:286000,priceNote:"실판매가 — 12/25 예약 들어옴"}
+  },
+"2026-12-02": {   // 부킹 관리자 캘린더 12/2 10:46 아침 캡처 · 12/2~12/31(1월은 캡처에 없어 기존 값 유지, ASOF_OURS_FAR). oth=13−n−bk. 직전 우리 스냅샷 11/30 저녁(캡처 12/1 00:52, 약 1.4일 — 12/1 스냅샷 없음). 가격 변경 4건(12/2 100,000→90,000, 12/3 120,000→130,000, 12/5 200,000→170,000, 12/6 120,000→100,008 — 100,008은 화면 그대로, 오타 의심이라 priceNote "확인 필요"; curNote에 넣으면 판매마감으로 처리되므로 priceNote로) + 12/31 첫 확인 300,000. 다른 채널: 12/3 oth 3→2(타채널 취소 1, 부킹 +2), 12/4 0→2, 12/6 1→3, 12/17·18·20 각 0→1
+    "12/2":{n:8,bk:5,oth:0,cur:90000,priceNote:"12/2 확인 100,000→90,000(변경일 모름)"}, "12/3":{n:4,bk:7,oth:2,cur:130000,priceNote:"12/2 확인 120,000→130,000(변경일 모름)",note:"oth 3→2 — 다른 채널 취소 1건(부킹 bk 5→7)"}, "12/4":{n:9,bk:2,oth:2,cur:130000,note:"oth 0→2 — 다른 채널 판매 2건"}, "12/5":{n:8,bk:5,oth:0,cur:170000,priceNote:"12/2 확인 200,000→170,000(변경일 모름)"},
+    "12/6":{n:8,bk:2,oth:3,cur:100008,priceNote:"12/2 확인 120,000→100,008(변경일 모름) — 입력 오타 의심(100,000?) — Dennis 확인 필요",note:"oth 1→3 — 다른 채널 판매 2건"}, "12/7":{n:13,bk:0,oth:0,cur:100000}, "12/8":{n:12,bk:1,oth:0,cur:100000}, "12/9":{n:11,bk:2,oth:0,cur:100000},
+    "12/10":{n:10,bk:3,oth:0,cur:120000}, "12/11":{n:12,bk:1,oth:0,cur:180000}, "12/12":{n:11,bk:2,oth:0,cur:200000}, "12/13":{n:11,bk:2,oth:0,cur:120000},
+    "12/14":{n:12,bk:1,oth:0,cur:120000}, "12/15":{n:13,bk:0,oth:0,cur:120000}, "12/16":{n:10,bk:3,oth:0,cur:120000}, "12/17":{n:11,bk:1,oth:1,cur:120000,note:"oth 0→1 — 다른 채널 판매 1건"},
+    "12/18":{n:12,bk:0,oth:1,cur:150000,note:"oth 0→1 — 다른 채널 판매 1건"}, "12/19":{n:13,bk:0,oth:0,cur:200000}, "12/20":{n:10,bk:2,oth:1,cur:120000,note:"oth 0→1 — 다른 채널 판매 1건"}, "12/21":{n:13,bk:0,oth:0,cur:150000},
+    "12/22":{n:13,bk:0,oth:0,cur:150000}, "12/23":{n:13,bk:0,oth:0,cur:150000}, "12/24":{n:13,bk:0,oth:0,cur:300000}, "12/25":{n:11,bk:2,oth:0,cur:400000},
+    "12/26":{n:12,bk:1,oth:0,cur:386000}, "12/27":{n:13,bk:0,oth:0,cur:386000}, "12/28":{n:13,bk:0,oth:0,cur:150000}, "12/29":{n:13,bk:0,oth:0,cur:150000},
+    "12/30":{n:13,bk:0,oth:0,cur:150000}, "12/31":{n:13,bk:0,oth:0,cur:300000,priceNote:"12/2 첫 확인 286,000→300,000(12/31은 11/28 이후 캡처에서 잘려 있었음)"}
   }
 };
 /* 12·1월 우리 현황(ASOF_OURS_FAR) — MKT_FAR와 같은 이유로 SCAN_END 이후 숙박일은 로드 때 OUR_FAR로 옮긴다(11월분 없는 키는 OUR_SNAPS에서 빠짐 → 아침 캡처 전 오늘 키로 오인 방지). */
@@ -4416,15 +4447,17 @@ function renderDecHead(){
     const o={sold:0, cancel:0, days:[], cdays:[], from:null, to:null};
     Object.keys(now).forEach(function(md){
       if(dISO(md)<day) return; const t=ourMove(md, day); if(!t || t.d==null) return;
-      if(!o.from || t.from.k<o.from.k) o.from=t.from; o.to=t.to;
+      const g=snapTag(t.from); (o.fc=o.fc||{})[g]=o.fc[g]||{n:0,x:t.from,mds:[]}; o.fc[g].n++; o.fc[g].mds.push(md); o.to=t.to;   // 헤더 기준 = 가장 많은 날이 쓰는 기준(경쟁사 표와 같은 방식)
       if(t.d>0){ o.sold+=t.d; o.days.push({md:md, n:t.d}); } else if(t.d<0){ o.cancel+=-t.d; o.cdays.push(md); }
     });
+    if(o.fc){ Object.keys(o.fc).forEach(function(g){ if(!o.from || o.fc[g].n>o.fc[snapTag(o.from)].n) o.from=o.fc[g].x; });
+      o.old=Object.keys(o.fc).filter(function(g){ return g!==snapTag(o.from); }).map(function(g){ return o.fc[g].mds.join('·')+'('+g+'부터)'; }); }
     return o;
   }
   const oT=ourSum(SNAP_DAY), oY=ourSum(isoShift(SNAP_DAY,-1));
   const ourLine=function(label,o){
     return '<tr><th>'+label+(o.from?' <span class="dc-na">('+snapTag(o.from)+' → '+snapTag(o.to)+(snapGap(o.from,o.to)>=2?' · 약 '+snapGap(o.from,o.to)+'일':'')+')</span>':'')+'</th><td>'
-      +(o.from ? '<b title="숙박일별 잔여 감소 합 — 여러 박 예약은 박마다 셈">'+o.sold+'실·박</b>'+(o.cancel?' <span class="dc-free" title="'+o.cdays.join(' ')+'">(취소 +'+o.cancel+')</span>':'')+(o.days.length?' <span class="dc-na">— '+top3(o.days.slice())+'</span>':'') : '<span class="dc-na">비교할 캡처 없음</span>')+'</td></tr>';
+      +(o.from ? '<b title="숙박일별 잔여 감소 합 — 여러 박 예약은 박마다 셈">'+o.sold+'실·박</b>'+(o.cancel?' <span class="dc-free" title="'+o.cdays.join(' ')+'">(취소 +'+o.cancel+')</span>':'')+(o.days.length?' <span class="dc-na">— '+top3(o.days.slice())+'</span>':'')+(o.old&&o.old.length?' <span class="dc-na">· '+o.old.join(' ')+'</span>':'') : '<span class="dc-na">비교할 캡처 없음</span>')+'</td></tr>';
   };
   let o3sold=0, o3n=0;
   Object.keys(OUR_SNAPS[OUR_CUR]||{}).forEach(function(md){ if(!fut(md)) return; const o=our3(md); if(o){ o3n++; if(o.sold>0) o3sold+=o.sold; } });
