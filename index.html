@@ -491,7 +491,7 @@ const ASOF_STOCK = "2026-12-03";   // 브라우저 잔여 실측(요청 시에�
 const ASOF_EVENT = "2026-11-09";   // 이벤트 캘린더(EVENTS/POKER_EVENTS/POKER_BANDS) 마지막 점검일
 const ASOF_AGODA = "2026-12-03";   // 아고다 2곳(고고·인천공항게하) 가격 스캔 마지막 갱신일
 const ASOF_AGODA_STOCK = "2026-12-03";   // 아고다 2곳(고고·인천공항게하) 잔여(2인 독립실 최저가 요금제 기준) 브라우저 실측 마지막 갱신일. 자유입력(AGODA_AVAIL)으로 언제든 덮어쓸 수 있음.
-const ASOF_OURS_FAR = "2026-12-03";   // 12·1월 우리 현황(부킹 캘린더 캡처) 마지막 갱신일 — ASOF_OURS(11월 매일)와 독립
+const ASOF_OURS_FAR = "2026-12-05";   // 12·1월 우리 현황(부킹 캘린더 캡처) 마지막 갱신일 — ASOF_OURS(11월 매일)와 독립
 const ASOF_FAR = "2026-11-23";     // 12·1월 경쟁사 주간 기준선(매주 월요일 아침 12/1~1/31 전수 스캔) 마지막 갱신일 — 위 6종과 독립
 // 매일 스캔 범위 끝 — 아침·저녁 경쟁사·우리 스캔·결정표는 이 날까지. 그 뒤는 ASOF_FAR 주간 기준선.
 //   2026-10-28 11/30으로 시작 → 2026-12-01 12/31로 연장(12월부터 매일 스캔이 12월 숙박일을 다루므로 — 11/30이면 12/1 결정표가 비어 버림).
@@ -651,10 +651,10 @@ const TRACK = {
   "12/3": {dow:"목",t:"wkdy", comp:{gh:{p:94500,n:8},gd:{unlisted:true},hu:{p:120000,n:21,approx:true},bw:{p:172550,r:"na"},as:{unlisted:true}}, our:{ourN:2,cur:120000,priceNote:"12/3 확인 130,000→120,000(변경일 모름)"}},
   "12/4": {dow:"금",t:"wknd", comp:{gh:{p:135000,n:7},gd:{unlisted:true},hu:{p:140000,n:15},bw:{p:226100,r:"na"},as:{unlisted:true}}, our:{ourN:8,cur:120000,priceNote:"12/3 확인 130,000→120,000(변경일 모름)"}},
   "12/5": {dow:"토",t:"wknd", comp:{gh:{p:null,r:"so"},gd:{unlisted:true},hu:{p:180000,n:5},bw:{p:290700,r:"na"},as:{unlisted:true}}, our:{ourN:8,cur:120000,priceNote:"12/3 확인 170,000→120,000(변경일 모름)"}},
-  "12/6": {dow:"일",t:"wknd", comp:{gh:{p:94500,n:5},gd:{unlisted:true},hu:{p:120000,n:15,approx:true},bw:{p:183600,r:"na"},as:{unlisted:true}}, our:{ourN:8,cur:100008,priceNote:"12/2 확인 120,000→100,008(변경일 모름) — 입력 오타 의심(100,000?) — Dennis 확인 필요(12/3 캡처도 100,008 그대로)"}},
-  "12/7": {dow:"월",t:"wkdy", comp:{gh:{p:94500,n:8},gd:{unlisted:true},hu:{p:120000,n:22,approx:true},bw:{p:151300,r:"na"},as:{unlisted:true}}, our:{ourN:13,cur:100000,priceNote:"12/1 확인 120,000→100,000(변경일 모름)"}},
+  "12/6": {dow:"일",t:"wknd", comp:{gh:{p:94500,n:5},gd:{unlisted:true},hu:{p:120000,n:15,approx:true},bw:{p:183600,r:"na"},as:{unlisted:true}}, our:{ourN:8,cur:100008,priceNote:"12/2 확인 120,000→100,008(변경일 모름) — 입력 오타 의심(100,000?) — Dennis 확인 필요(12/5 캡처도 100,008 그대로)"}},
+  "12/7": {dow:"월",t:"wkdy", comp:{gh:{p:94500,n:8},gd:{unlisted:true},hu:{p:120000,n:22,approx:true},bw:{p:151300,r:"na"},as:{unlisted:true}}, our:{ourN:13,cur:90000,priceNote:"12/5 확인 100,000→90,000(변경일 모름)"}},
   "12/8": {dow:"화",t:"wkdy", comp:{gh:{p:108000,n:6},gd:{unlisted:true},hu:{p:120000,n:21,approx:true},bw:{p:151300,r:"na"},as:{unlisted:true}}, our:{ourN:12,cur:100000,priceNote:"12/1 확인 120,000→100,000(변경일 모름)"}},
-  "12/9": {dow:"수",t:"wkdy", comp:{gh:{p:94500,n:9},gd:{unlisted:true},hu:{p:120000,n:21,approx:true},bw:{p:151300,r:"na"},as:{unlisted:true}}, our:{ourN:11,cur:100000,priceNote:"12/1 확인 120,000→100,000(변경일 모름)"}},
+  "12/9": {dow:"수",t:"wkdy", comp:{gh:{p:94500,n:9},gd:{unlisted:true},hu:{p:120000,n:21,approx:true},bw:{p:151300,r:"na"},as:{unlisted:true}}, our:{ourN:11,cur:90000,priceNote:"12/5 확인 100,000→90,000(변경일 모름)"}},
   "12/10": {dow:"목",t:"wkdy", comp:{gh:{p:108000,n:2},gd:{unlisted:true},hu:{p:120000,n:20,approx:true},bw:{p:172550,r:"na"},as:{unlisted:true}}, our:{ourN:10,cur:120000,priceNote:"11/28 확인 150,000→120,000(변경일 모름)"}},
   "12/11": {dow:"금",t:"wknd", comp:{gh:{p:130500,n:7},gd:{unlisted:true},hu:{p:160000,n:23,approx:true},bw:{p:215050,r:"na"},as:{unlisted:true}}, our:{ourN:11,cur:150000,priceNote:"12/3 확인 180,000→150,000(변경일 모름)"}},
   "12/12": {dow:"토",t:"wknd", comp:{gh:{p:130500,n:7},gd:{unlisted:true},hu:{p:180000,n:9},bw:{p:247350,r:"na"},as:{unlisted:true}}, our:{ourN:11,cur:200000,priceNote:"12/1 확인 250,000→200,000(변경일 모름)"}},
@@ -3987,6 +3987,22 @@ const MKT_SNAPS_PM = {
     "12/12": {gh:{p:130500,n:7}, gd:{unlisted:true}, as:{unlisted:true}, hu:{p:200000,n:11}, bw:{p:247350}, gogo:{unlisted:true}, icngh:{p:null,so:true}},
     "12/13": {gh:{p:75600,n:8}, gd:{unlisted:true}, as:{unlisted:true}, hu:{p:120000,n:21,approx:true}, bw:{p:161500}, gogo:{unlisted:true}, icngh:{p:null,so:true}},
     "12/14": {gh:{p:75600,n:9}, gd:{unlisted:true}, as:{unlisted:true}, hu:{p:120000,n:25,approx:true}, bw:{p:151300}, gogo:{unlisted:true}, icngh:{p:null,so:true}}
+  },
+  "2026-12-04": {   // 12/4 저녁 스캔(자정 넘어 12/5 01시대 — 스캔 기준일 SNAP_DAY 규칙으로 전날 저녁 키) · 12/5~12/18(14일, YUURI 12/5·6, AJPC·이승철 12/11·12 포함), 1박·성인 2명. 12/4 아침 스캔 없음 → 직전 스캔 12/3 아침(약 1.6일). 게하·휴 브라우저 정밀 잔여(객실유형별 1회 합, 휴 드롭다운 상한 10이면 approx — 휴 12/11~13 첫 조회는 짧은 응답이라 재조회). 가격은 MCP 공개가 — 게하("Incheon Airport Stay GuesTel")·휴·베웨 14일 전부 MCP 대조(12/5 게하는 MCP·브라우저 모두 객실 없음=만실). 게하 평일가 94,500·108,000→81,000으로 인하. 베웨 가격만(MCP). 조회불가 재확인: 굿데이 부킹 직접 URL → 검색결과 리다이렉트(closed_msg)·MCP unresolved / 에어포트스테이 "현재 저희 사이트에서 예약하실 수 없습니다" → 둘 다 unlisted 유지. 고고하우스 아고다 12/2 복귀 후 계속 정상 — 14일 실측(12/5·12/12 시작가 없음+"마지막 남은 객실이 이미 예약"=만실, 12/12는 재조회로 확인). 아고다 인천공항게하 14일 전부 만실("마지막 남은 객실이 이미 예약") — 12/22·1/20은 시작가가 떠서 숙소 자체는 정상(조회불가 아님).
+    "12/5": {gh:{p:null,n:0}, gd:{unlisted:true}, as:{unlisted:true}, hu:{p:180000,n:4}, bw:{p:290700}, gogo:{p:null,so:true}, icngh:{p:null,so:true}},
+    "12/6": {gh:{p:81000,n:5}, gd:{unlisted:true}, as:{unlisted:true}, hu:{p:120000,n:14,approx:true}, bw:{p:183600}, gogo:{p:72507,so:false}, icngh:{p:null,so:true}},
+    "12/7": {gh:{p:81000,n:8}, gd:{unlisted:true}, as:{unlisted:true}, hu:{p:120000,n:22,approx:true}, bw:{p:151300}, gogo:{p:67724,so:false}, icngh:{p:null,so:true}},
+    "12/8": {gh:{p:81000,n:5}, gd:{unlisted:true}, as:{unlisted:true}, hu:{p:120000,n:21,approx:true}, bw:{p:151300}, gogo:{p:72619,so:false}, icngh:{p:null,so:true}},
+    "12/9": {gh:{p:81000,n:9}, gd:{unlisted:true}, as:{unlisted:true}, hu:{p:120000,n:20,approx:true}, bw:{p:151300}, gogo:{p:66048,so:false}, icngh:{p:null,so:true}},
+    "12/10": {gh:{p:81000,n:3}, gd:{unlisted:true}, as:{unlisted:true}, hu:{p:120000,n:20,approx:true}, bw:{p:172550}, gogo:{p:51942,so:false}, icngh:{p:null,so:true}},
+    "12/11": {gh:{p:130500,n:7}, gd:{unlisted:true}, as:{unlisted:true}, hu:{p:160000,n:23,approx:true}, bw:{p:215050}, gogo:{p:104848,so:false}, icngh:{p:null,so:true}},
+    "12/12": {gh:{p:130500,n:7}, gd:{unlisted:true}, as:{unlisted:true}, hu:{p:180000,n:8}, bw:{p:247350}, gogo:{p:null,so:true}, icngh:{p:null,so:true}},
+    "12/13": {gh:{p:81000,n:8}, gd:{unlisted:true}, as:{unlisted:true}, hu:{p:120000,n:21,approx:true}, bw:{p:161500}, gogo:{p:71339,so:false}, icngh:{p:null,so:true}},
+    "12/14": {gh:{p:81000,n:9}, gd:{unlisted:true}, as:{unlisted:true}, hu:{p:120000,n:25,approx:true}, bw:{p:151300}, gogo:{p:66817,so:false}, icngh:{p:null,so:true}},
+    "12/15": {gh:{p:81000,n:9}, gd:{unlisted:true}, as:{unlisted:true}, hu:{p:120000,n:22,approx:true}, bw:{p:151300}, gogo:{p:63315,so:false}, icngh:{p:null,so:true}},
+    "12/16": {gh:{p:81000,n:8}, gd:{unlisted:true}, as:{unlisted:true}, hu:{p:120000,n:21,approx:true}, bw:{p:151300}, gogo:{p:71117,so:false}, icngh:{p:null,so:true}},
+    "12/17": {gh:{p:81000,n:10}, gd:{unlisted:true}, as:{unlisted:true}, hu:{p:120000,n:22,approx:true}, bw:{p:151300}, gogo:{p:64814,so:false}, icngh:{p:null,so:true}},
+    "12/18": {gh:{p:135000,n:4}, gd:{unlisted:true}, as:{unlisted:true}, hu:{p:180000,n:25,approx:true}, bw:{p:226100}, gogo:{p:97919,so:false}, icngh:{p:null,so:true}}
   }
 };
 const OUR_SNAPS_PM = {
@@ -4105,6 +4121,16 @@ const OUR_SNAPS_PM = {
     "12/21":{n:13,bk:0,oth:0,cur:150000,priceNote:"12/1 가격 재설정 286,000→150,000"}, "12/22":{n:13,bk:0,oth:0,cur:150000,priceNote:"12/1 가격 재설정 286,000→150,000"}, "12/23":{n:13,bk:0,oth:0,cur:150000,priceNote:"12/1 가격 재설정 286,000→150,000"}, "12/24":{n:13,bk:0,oth:0,cur:300000,priceNote:"12/1 가격 재설정 286,000→300,000"},
     "12/25":{n:11,bk:2,oth:0,cur:400000,priceNote:"12/1 가격 재설정 386,000→400,000 — 크리스마스 실판매가(판매 차단 아님)"}, "12/26":{n:12,bk:1,oth:0,cur:386000,priceNote:"12/1 가격 재설정 — 386,000 유지(실판매가)"}, "12/27":{n:13,bk:0,oth:0,cur:386000,priceNote:"12/1 가격 재설정 — 386,000 유지(실판매가)"}, "12/28":{n:13,bk:0,oth:0,cur:150000,priceNote:"12/1 가격 재설정 286,000→150,000"},
     "12/29":{n:13,bk:0,oth:0,cur:150000,priceNote:"12/1 가격 재설정 286,000→150,000"}, "12/30":{n:13,bk:0,oth:0,cur:150000,priceNote:"12/1 가격 재설정 286,000→150,000"}
+  },
+  "2026-12-04": {   // 부킹 관리자 캘린더 12/4 저녁 캡처(12/5 00:56, 자정 이후라 전날 저녁 키) · 12/5~1/3(1/4 이후는 캡처에 없어 기존 값 유지, ASOF_OURS_FAR=12/5). oth=13−n−bk. 12/4 아침 캡처 없음 → 직전 우리 스냅샷 12/3 10:48(약 1.6일, 중간 스냅샷 없음 — 그 사이 판매는 날짜별로 합쳐진 값). 가격 변경 2건(12/7·12/9 100,000→90,000, 변경일 모름 → priceNote "12/5 확인"). 12/6 100,008 그대로(priceNote "확인 필요" 유지 — curNote에 넣으면 판매마감 처리). 12/14 부킹 취소 1건(풀림 1). 다른 채널: 12/5 oth 0→2, 12/7 0→1. 12/19~1/3은 12/3과 같은 값(1/2·1/3 첫 캡처).
+    "12/5":{n:6,bk:5,oth:2,cur:120000,note:"oth 0→2 — 다른 채널 판매 2건(부킹 bk 5 그대로)"}, "12/6":{n:8,bk:2,oth:3,cur:100008,priceNote:"12/2 확인 120,000→100,008(변경일 모름) — 입력 오타 의심(100,000?) — Dennis 확인 필요(12/5 캡처도 100,008 그대로)"}, "12/7":{n:10,bk:2,oth:1,cur:90000,priceNote:"12/5 확인 100,000→90,000(변경일 모름)",note:"부킹 bk 0→2, oth 0→1 — 다른 채널 판매 1건"}, "12/8":{n:11,bk:2,oth:0,cur:100000},
+    "12/9":{n:10,bk:3,oth:0,cur:90000,priceNote:"12/5 확인 100,000→90,000(변경일 모름)"}, "12/10":{n:9,bk:4,oth:0,cur:120000}, "12/11":{n:10,bk:3,oth:0,cur:150000}, "12/12":{n:11,bk:2,oth:0,cur:200000},
+    "12/13":{n:11,bk:2,oth:0,cur:120000}, "12/14":{n:13,bk:0,oth:0,cur:120000,note:"부킹 취소 1건(bk 1→0, n 12→13) → 풀림 1, 판매로 세지 않음"}, "12/15":{n:13,bk:0,oth:0,cur:120000}, "12/16":{n:10,bk:3,oth:0,cur:120000},
+    "12/17":{n:11,bk:1,oth:1,cur:120000}, "12/18":{n:12,bk:0,oth:1,cur:150000}, "12/19":{n:13,bk:0,oth:0,cur:200000}, "12/20":{n:10,bk:2,oth:1,cur:120000},
+    "12/21":{n:13,bk:0,oth:0,cur:150000}, "12/22":{n:13,bk:0,oth:0,cur:150000}, "12/23":{n:13,bk:0,oth:0,cur:150000}, "12/24":{n:13,bk:0,oth:0,cur:300000},
+    "12/25":{n:11,bk:2,oth:0,cur:400000}, "12/26":{n:12,bk:1,oth:0,cur:386000}, "12/27":{n:13,bk:0,oth:0,cur:386000}, "12/28":{n:13,bk:0,oth:0,cur:150000},
+    "12/29":{n:13,bk:0,oth:0,cur:150000}, "12/30":{n:13,bk:0,oth:0,cur:150000}, "12/31":{n:13,bk:0,oth:0,cur:300000}, "1/1":{n:12,bk:1,oth:0,cur:250000},
+    "1/2":{n:11,bk:2,oth:0,cur:250000}, "1/3":{n:13,bk:0,oth:0,cur:110000}
   }
 };
 /* 스냅샷별 측정방식 메모. ghMethod:"sum" = 게하 잔여를 요금제(환불불가/일반) 행마다 더한 옛 방식(같은 객실이 두 번 세어짐),
