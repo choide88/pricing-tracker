@@ -507,8 +507,8 @@ const UNLISTED = {
 };
 // 스냅샷 칸이 조회불가인지 — 칸 자체가 {unlisted:true}이거나, 스캔일(day)이 UNLISTED since 이후
 function unlIn(s,k,day){ return !!((s && s[k] && s[k].unlisted) || (UNLISTED[k] && day && day>=UNLISTED[k].since)); }
-function unlTag(k){ const u=UNLISTED[k]; return u ? '조회불가 '+mdShort(u.since)+'~' : ''; }
-function unlTitle(k){ const u=UNLISTED[k]; return u.plat+'에서 숙소가 조회되지 않음('+u.how+') — '+mdShort(u.since)+'부터. 만실·미확인과 다른 상태(시장에서 빠진 공급)'; }
+function unlTag(k){ const u=UNLISTED[k]; return u ? '조회불가 '+mdShort(u.since)+'~' : '조회불가'; }   // UNLISTED에서 빠진(복귀한) 숙소의 옛 칸 = 그 스캔 시점에 조회불가
+function unlTitle(k){ const u=UNLISTED[k]; if(!u) return '그 스캔 시점엔 조회불가 — 지금은 복귀(채널 변경 포함)'; return u.plat+'에서 숙소가 조회되지 않음('+u.how+') — '+mdShort(u.since)+'부터. 만실·미확인과 다른 상태(시장에서 빠진 공급)'; }
 function unlCell(k){ return '<span class="unl" title="'+unlTitle(k)+'">'+unlTag(k)+'</span>'; }
 const ASOF_OURS = "2026-12-10";    // 우리 숙소(TRACK[*].our) 잔여·현재가 마지막 갱신일(Sirvoy 실재고/스크린샷 기준)
 // 실제가(손님 결제가) — 2단 할인(2026-10-29, 단일 20%·netRate 대체): 체크인까지 D=0~3일 ×0.75, D≥4 ×0.80.
