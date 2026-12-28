@@ -173,6 +173,8 @@
   .evb{display:inline-block;font-size:10px;font-weight:700;border-radius:5px;padding:1px 6px;line-height:1.5;}
   .ev-high{background:#fdecec;color:#c0392b;border:1px solid #f3c0c0;}
   .ev-mid{background:#fff2e0;color:#c2780c;border:1px solid #f0d0a0;}
+  .ev-memo{background:#f9fafb;color:#4b5563;border:1px dashed #d1d5db;font-size:9px;font-weight:600;}
+  .mon-memo{font-size:11.5px;color:#4b5563;background:#f9fafb;border:1px dashed #d1d5db;border-radius:6px;padding:5px 9px;margin:0 0 8px;}
   .ev-hol{background:#eef2ff;color:#4338ca;border:1px solid #c7d2fe;font-size:9px;font-weight:600;}
   .ev-watch{background:#f3f4f6;color:#6b7280;border:1px dashed #9ca3af;}
   .ev-venue{display:block;font-size:9px;color:#9ca3af;margin-top:1px;}
@@ -293,6 +295,8 @@
     <button id="tab-m11" class="tab">③ 11월</button>
     <button id="tab-m12" class="tab">④ 12월</button>
     <button id="tab-m1" class="tab">1월(2027)</button>
+    <button id="tab-m2" class="tab">2월(2027)</button>
+    <button id="tab-m3" class="tab">3월(2027)</button>
     <button id="tab-trend" class="tab">⑤ 시장 추세</button>
     <button id="tab-evt" class="tab">⑥ 이벤트 캘린더</button>
     <button id="tab-ops" class="tab">⑦ 운영기준</button>
@@ -361,6 +365,33 @@
           <th class="agcol">고고하우스</th><th class="agcol">인천공항게하</th>
           <th class="our2">우리 현재가</th><th class="our2">우리 잔여</th><th class="evcell">이벤트</th></tr>
     </thead><tbody id="body-m1"></tbody></table>
+  </div>
+
+  <div id="panel-m2" class="panel" hidden>
+    <h2>2월(2027) <span class="cap-inline">오늘 이후 날짜만 표시</span> <span class="cap-inline">· 우리·경쟁사 데이터 미스캔(전부 "-")</span></h2>
+    <table class="montable"><thead>
+      <tr class="grouprow"><th class="date"></th>
+          <th colspan="6" class="grp-bk">부킹닷컴</th>
+          <th colspan="2" class="grp-ag">아고다</th>
+          <th colspan="2"></th><th></th></tr>
+      <tr><th class="date">날짜</th><th class="bkcol">게하</th><th class="bkcol" title="굿데이 에어텔 — 2026-12-11부터 익스피디아(=호텔스닷컴) 기준, 그 전(~11/12)은 부킹">굿데이(익스)</th><th class="bkcol">호텔휴</th><th class="bkcol">베웨</th><th class="bkcol">에어포트스테이</th><th class="bkcol">고고(부킹)</th>
+          <th class="agcol">고고하우스</th><th class="agcol">인천공항게하</th>
+          <th class="our2">우리 현재가</th><th class="our2">우리 잔여</th><th class="evcell">이벤트</th></tr>
+    </thead><tbody id="body-m2"></tbody></table>
+  </div>
+
+  <div id="panel-m3" class="panel" hidden>
+    <h2>3월(2027) <span class="cap-inline">오늘 이후 날짜만 표시</span> <span class="cap-inline">· 우리·경쟁사 데이터 미스캔(전부 "-")</span></h2>
+    <div class="mon-memo">📝 3월 말 Young K 솔로투어 피날레(네이버 아레나, 날짜 미정) — 날짜 발표되면 EVENTS에 추가</div>
+    <table class="montable"><thead>
+      <tr class="grouprow"><th class="date"></th>
+          <th colspan="6" class="grp-bk">부킹닷컴</th>
+          <th colspan="2" class="grp-ag">아고다</th>
+          <th colspan="2"></th><th></th></tr>
+      <tr><th class="date">날짜</th><th class="bkcol">게하</th><th class="bkcol" title="굿데이 에어텔 — 2026-12-11부터 익스피디아(=호텔스닷컴) 기준, 그 전(~11/12)은 부킹">굿데이(익스)</th><th class="bkcol">호텔휴</th><th class="bkcol">베웨</th><th class="bkcol">에어포트스테이</th><th class="bkcol">고고(부킹)</th>
+          <th class="agcol">고고하우스</th><th class="agcol">인천공항게하</th>
+          <th class="our2">우리 현재가</th><th class="our2">우리 잔여</th><th class="evcell">이벤트</th></tr>
+    </thead><tbody id="body-m3"></tbody></table>
   </div>
 
   <div id="panel-trend" class="panel" hidden>
@@ -488,7 +519,7 @@
 // 데이터 기준일 6종 — 서로 독립적으로 관리(각 커밋은 해당하는 ASOF_*만 갱신, 나머지는 건드리지 않는다).
 const ASOF_PRICE = "2026-12-10";   // 가격 스캔(MCP 가격만 빠르게) 마지막 갱신일
 const ASOF_STOCK = "2026-12-10";   // 브라우저 잔여 실측(요청 시에만 2주치) 마지막 갱신일
-const ASOF_EVENT = "2026-11-09";   // 이벤트 캘린더(EVENTS/POKER_EVENTS/POKER_BANDS) 마지막 점검일
+const ASOF_EVENT = "2026-12-29";   // 이벤트 캘린더(EVENTS/POKER_EVENTS/POKER_BANDS) 마지막 점검일
 const ASOF_AGODA = "2026-12-10";   // 아고다 2곳(고고·인천공항게하) 가격 스캔 마지막 갱신일
 const ASOF_AGODA_STOCK = "2026-12-10";   // 아고다 2곳(고고·인천공항게하) 잔여(2인 독립실 최저가 요금제 기준) 브라우저 실측 마지막 갱신일. 자유입력(AGODA_AVAIL)으로 언제든 덮어쓸 수 있음.
 const ASOF_OURS_FAR = "2026-12-10";   // 12·1월 우리 현황(부킹 캘린더 캡처) 마지막 갱신일 — ASOF_OURS(11월 매일)와 독립
@@ -516,10 +547,10 @@ const ASOF_OURS = "2026-12-10";    // 우리 숙소(TRACK[*].our) 잔여·현재
 const DISC_EARLY = 0.20, DISC_LATE = 0.25, DISC_LATE_D = 3;
 function discRate(D){ return D!=null && D<=DISC_LATE_D ? DISC_LATE : DISC_EARLY; }
 function realPrice(p, md){ return p==null ? null : Math.round(p*(1-discRate(dayDiff(TODAY_KST, dISO(md))))); }
-// 총 객실수(잔여 비율 판정 분모) — 날짜 구간별. ~2026-09-30=11실, 2026-10-01~2027-01-31=13실(증실). 지난 날짜는 화면에 안 뜨므로 별도 구간 불필요.
+// 총 객실수(잔여 비율 판정 분모) — 날짜 구간별. ~2026-09-30=11실, 2026-10-01~2027-03-31=13실(증실, 2026-12-29 3월까지 연장). 지난 날짜는 화면에 안 뜨므로 별도 구간 불필요.
 const CAPACITY_RULES = [
   {from:"2026-01-01", to:"2026-09-30", n:11},
-  {from:"2026-10-01", to:"2027-01-31", n:13}
+  {from:"2026-10-01", to:"2027-03-31", n:13}
 ];
 function capOf(dateStr){
   for(const r of CAPACITY_RULES){ if(dateStr>=r.from && dateStr<=r.to) return r.n; }
@@ -919,11 +950,19 @@ const EVENTS = {
     concert2:{name:"CHROMA KEY 002", venue:"클럽 크로마", impact:"high", strength:"강", type:"official", farBig:true, tbd:true, note:"11/9 재조사(4개 언어)에서도 출처 확인 실패 — 미확인. (글로벌 DJ EDM 파티, 클럽 크로마 금·토 상시 부트레그쇼 위 플래그십 파티로 알려졌던 항목)", url:"https://www.inspireresorts.com/ko/entertainment/inspire-arena/featured-performances"}},
   "2026-12-12": {name:"이승철 40주년 콘서트 THE VOICE", venue:"네이버 아레나(구 인스파이어)", impact:"mid", strength:"중", type:"official", cat:"concert", farBig:true, note:"인터파크 공식·데뷔40주년 전국투어. AJPC 메인 Day1(12/12, AJPC III 12/4~13 확정 — 11/9) 중첩=이중수요 가능성. 국내 중장년층 팬덤 중심", url:"https://www.inspireresorts.com/ko/entertainment/inspire-arena/featured-performances"},
   "2027-01-01": {name:"신정", cat:"holiday", impact:"mid", note:"신정 연휴. 중국 원단 연휴(1/1~1/3)·일본 연말연시 연휴(12/29~1/3)와 겹침"},
-  "2027-01-02": {name:"한로로 5th 단독 콘서트 '물음표'", venue:"네이버 아레나", impact:"high", strength:"중", scale:"중", type:"official", cat:"concert", note:"국내 팬 중심, 원정 숙박수요 중간. 신정 직후 주말. 11/13 예매. 네이버 아레나 첫 아레나 공연."},
-  "2027-01-03": {name:"한로로 5th 단독 콘서트 '물음표'", venue:"네이버 아레나", impact:"high", strength:"중", scale:"중", type:"official", cat:"concert", note:"국내 팬 중심, 원정 숙박수요 중간. 신정 직후 주말. 11/13 예매. 네이버 아레나 첫 아레나 공연."},
+  "2027-01-02": {name:"한로로 5th 단독 콘서트 '물음표'", venue:"네이버 아레나", impact:"high", strength:"중", scale:"중", type:"official", cat:"concert", note:"국내 팬 중심, 원정 숙박수요 중간. 신정 직후 주말. 11/13 예매·전석 매진(12/29 확인). 네이버 아레나 첫 아레나 공연."},
+  "2027-01-03": {name:"한로로 5th 단독 콘서트 '물음표'", venue:"네이버 아레나", impact:"high", strength:"중", scale:"중", type:"official", cat:"concert", note:"국내 팬 중심, 원정 숙박수요 중간. 신정 직후 주말. 11/13 예매·전석 매진(12/29 확인). 네이버 아레나 첫 아레나 공연."},
   "2027-01-14": {name:"요네즈 켄시 'GHOST'", venue:"네이버 아레나(구 인스파이어)", impact:"high", strength:"강", type:"official", cat:"concert", farBig:true, note:"일본 원정 수요 大, 2025 첫 내한 2만 관객. 공연일 14·16·17(Live Nation·Bandwagon)."},
   "2027-01-16": {name:"요네즈 켄시 'GHOST'", venue:"네이버 아레나(구 인스파이어)", impact:"high", strength:"최강", type:"official", cat:"concert", farBig:true, note:"일본 원정 수요 大, 2025 첫 내한 2만 관객. 공연일 14·16·17(Live Nation·Bandwagon)."},
   "2027-01-17": {name:"요네즈 켄시 'GHOST'", venue:"네이버 아레나(구 인스파이어)", impact:"high", strength:"강", type:"official", cat:"concert", farBig:true, note:"일본 원정 수요 大, 2025 첫 내한 2만 관객. 공연일 14·16·17(Live Nation·Bandwagon)."},
+  "2027-01-09": {name:"SUPER JUNIOR-D&E 'D&ESTIVAL: The 15/15'", venue:"네이버 아레나(구 인스파이어)", impact:"high", strength:"중", scale:"중", type:"official", cat:"concert", note:"1/9(토) 18시. 2027 월드투어 첫 공연(인천 2회). 일본 성인의 날 3연휴(1/9~11)와 겹침 — 일본·중화권 팬 원정 가능. 출처: NOL 예매 페이지(12/29 확인)", url:"https://nol.yanolja.com/ticket/products/26016656"},
+  "2027-01-10": {name:"SUPER JUNIOR-D&E 'D&ESTIVAL: The 15/15'", venue:"네이버 아레나(구 인스파이어)", impact:"high", strength:"중", scale:"중", type:"official", cat:"concert", note:"1/10(일) 16시. 2027 월드투어 인천 2일차. 일본 성인의 날 3연휴 중. 출처: NOL 예매 페이지(12/29 확인)", url:"https://nol.yanolja.com/ticket/products/26016656"},
+  "2027-01-22": {name:"ATEEZ 'ZERO TO ALL'", venue:"네이버 아레나(구 인스파이어)", impact:"high", strength:"강", scale:"대", type:"official", cat:"concert", farBig:true, note:"1/22(금) 19시. 2027 월드투어 출발(인천 3회) — 12/8 예매 즉시 전석 매진(스포츠경향 12/9). ASPT KOREA 2027 1일차와 겹침. 출처: NOL 예매 페이지", url:"https://nol.yanolja.com/ticket/products/26015983"},
+  "2027-01-23": {name:"ATEEZ 'ZERO TO ALL'", venue:"네이버 아레나(구 인스파이어)", impact:"high", strength:"최강", scale:"대", type:"official", cat:"concert", farBig:true, note:"1/23(토) 17시. 전석 매진·글로벌 팬덤 원정 + ASPT 포커 기간 + 토요일. 출처: NOL 예매 페이지", url:"https://nol.yanolja.com/ticket/products/26015983"},
+  "2027-01-24": {name:"ATEEZ 'ZERO TO ALL'", venue:"네이버 아레나(구 인스파이어)", impact:"high", strength:"강", scale:"대", type:"official", cat:"concert", farBig:true, note:"1/24(일) 16시. 전석 매진·투어 인천 마지막날. ASPT 포커 기간. 출처: NOL 예매 페이지", url:"https://nol.yanolja.com/ticket/products/26015983"},
+  "2027-01-30": {name:"EVAN(이희승) 팬라이브 'EVERLASTING'", venue:"네이버 아레나(구 인스파이어)", impact:"high", strength:"중", scale:"중", type:"official", cat:"concert", note:"팬미팅(첫 솔로 팬라이브 투어 한국 공연 1/30~31, 빌리프랩). 홍콩 공연 매진 — 인천 예매 현황 미확인. ASPT 메인(1/28~31)과 겹침. 출처: 스포츠경향 12/2", url:"https://sports.khan.co.kr/en/article/202612020222007"},
+  "2027-01-31": {name:"EVAN(이희승) 팬라이브 'EVERLASTING'", venue:"네이버 아레나(구 인스파이어)", impact:"high", strength:"중", scale:"중", type:"official", cat:"concert", note:"팬미팅 2일차. ASPT 메인 마지막날과 겹침. 출처: 스포츠경향 12/2", url:"https://sports.khan.co.kr/en/article/202612020222007"},
+  "2027-02-27": {name:"CHZZKON27 치지직콘", venue:"네이버 아레나(구 인스파이어)", impact:"mid", strength:"중", type:"official", cat:"concert", note:"네이버 치지직 첫 오프라인 콘서트(네이버 직접 기획). 라인업·예매 미발표. 국내 스트리머 팬 중심이라 원정 숙박수요는 제한적일 수 있음. 삼일절 3연휴(2/27~3/1) 첫날. 출처: 전자신문 12/23", url:"https://www.etnews.com/20261223000418"},
   "2026-10-30": {name:"세븐틴 정한X조슈아 'JOURNEY INTO [DREAMING]'", venue:"인스파이어 아레나", impact:"high", strength:"강", scale:"대", type:"official", cat:"concert", farBig:true, note:"9/29 신규 발표·HYBE/플레디스·캐럿 팬덤+일본·중화권 원정 大. GOP포커(10/30~11/8) 중첩 1일차", url:"https://www.inspireresorts.com/ko/entertainment/inspire-arena/featured-performances"},
   "2026-10-31": {name:"세븐틴 정한X조슈아 'JOURNEY INTO [DREAMING]'", venue:"인스파이어 아레나", impact:"high", strength:"최강", scale:"대", type:"official", cat:"concert", farBig:true, note:"9/29 신규 발표. 세븐틴+GOP포커+주말 4중겹침 — 하반기 최강구간, 최고가 세팅. 원정 가격민감도 낮아 17만 상한 초과 가능", url:"https://www.inspireresorts.com/ko/entertainment/inspire-arena/featured-performances"},
   "2026-11-01": {name:"세븐틴 정한X조슈아 'JOURNEY INTO [DREAMING]'", venue:"인스파이어 아레나", impact:"high", strength:"강", scale:"대", type:"official", cat:"concert", farBig:true, note:"9/29 신규 발표·캐럿 팬덤+일본·중화권 원정 大. GOP포커 중첩 3일차", url:"https://www.inspireresorts.com/ko/entertainment/inspire-arena/featured-performances"},
@@ -951,7 +990,8 @@ const POKER_EVENTS = [
   {start:"2026-10-30", end:"2026-11-08", name:"GOP Incheon Labyrinth", jpHeavy:false, leadTime:"long",  strength:"low", url:"https://somuchpoker.com/", note:"대형대회·원정多·GOP포커+WPT포커+세븐틴(10/30~11/1)+MCR(11/7) = 하반기 최대 밀집(사중이벤트, 9/29 재분류). 10/31·11/7 두 토요일이 핵심 승부처. 세븐틴·MCR 원정객은 17만 상한 초과 가능. 포커 단독 평일은 장기수요 약함 원칙 유지"},
   {start:"2026-12-04", end:"2026-12-13", name:"AJPC Samurai Circuit III", jpHeavy:true, leadTime:"short", strength:"low", url:"https://samurai.ajpc.jp/", note:"SoMuchPoker 세부 일정 확인(11/9). 35개 이벤트. 메인 12/12(토) Day1 A·B → 12/13(일) 파이널, 참가비 165만. 하이롤러 12/7·10·11. 보장 상금 미발표. 12/12 이승철 콘서트와 메인 첫날 겹침, 12/5·6 YUURI(일본 원정)와 초반 겹침."},
   {start:"2027-01-22", end:"2027-01-31", name:"ASPT KOREA 2027", jpHeavy:true, leadTime:"long", strength:"low", url:"https://aspt.world/events", note:"일본발 Asia Series Poker Tour. 메인 1/28(목)~31(일). 보장·참가비 미공개(10/28 기준). 일본인 참가 多 → 조기 예약 경향. 핵심 1/29(금)·30(토). 포커 단독 평일은 약함 원칙 유지. 같은 기간 APT Jeju Classic(제주)과 수요 분산 가능."},
-  {start:"2027-03-05", end:"2027-03-14", name:"Infinity Poker Incheon 2027", jpHeavy:false, leadTime:"long", strength:"low", note:"메인 150만·보장 6억, 총 보장 8억. UAE 주최 신규 투어 첫 대회."}
+  {start:"2027-03-05", end:"2027-03-14", name:"Infinity Poker Incheon 2027", jpHeavy:true, leadTime:"long", strength:"low", url:"https://somuchpoker.com/events-calendar/ip/2027/infinity-poker-incheon-2027-schedule-venue-and-event-guide", note:"메인 3/10~14(150만·보장 6억), 총 보장 8억. UAE 주최 신규 투어 첫 대회(Paradise City·Pokerfors 협업). 일본 전담팀 운영 → 일본 손님 비중 예상. 포커 단독 평일은 약함 원칙 유지."},
+  {start:"2027-03-18", end:"2027-03-22", name:"Paradise City Poker Series S6", jpHeavy:true, leadTime:"short", strength:"low", note:"세가사미 공동 개최. 일본 손님 多. 일본 춘분 3연휴(3/20~22)와 겹침 — 3/20(토)·21(일) 핵심. ※12/29 웹검색(한·일)에서 공식 발표 페이지를 찾지 못함 — 출처 확인 필요(사용자 제공 일정)."}
 ];
 POKER_EVENTS.forEach(function(ev){
   const parse=s=>{ const p=s.split('-').map(Number); return Date.UTC(p[0],p[1]-1,p[2]); };
@@ -969,8 +1009,14 @@ POKER_EVENTS.forEach(function(ev){
 const HOLIDAY_RANGES = [
   {start:"2026-12-25", end:"2026-12-25", name:"성탄절(금요일 연휴)", cat:"holiday", impact:"mid", note:"12/25(금) 성탄절 — 금·토·일 3일 연휴. THE SIX 준준결승과 겹침"},
   {start:"2026-12-29", end:"2027-01-03", name:"일본 연말연시 연휴", cat:"holiday", impact:"mid", note:"일본 연말연시 연휴(12/29~1/3) — 일본인 해외여행 성수기"},
-  {start:"2027-01-01", end:"2027-01-03", name:"중국 원단 연휴", cat:"holiday", impact:"mid", note:"중국 원단(신정) 3일 연휴(1/1~1/3)"},
-  {start:"2027-01-09", end:"2027-01-11", name:"일본 성인의 날 연휴", cat:"holiday", impact:"mid", note:"1/11(월) 성인의 날 — 1/9~1/11 3일 연휴"}
+  {start:"2027-01-01", end:"2027-01-03", name:"중국 원단 연휴", cat:"holiday", impact:"mid", note:"중국 원단(신정) 3일 연휴(1/1~1/3)", src:"https://www.gov.cn/zhengce/content/202611/content_7085101.htm"},
+  {start:"2027-01-09", end:"2027-01-11", name:"일본 성인의 날 연휴", cat:"holiday", impact:"mid", note:"1/11(월) 성인의 날 — 1/9~1/11 3일 연휴. SJ-D&E 인천 공연(1/9~10)과 겹침", src:"https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html"},
+  {start:"2027-02-05", end:"2027-02-13", name:"중국 춘절 연휴", cat:"holiday", impact:"mid", note:"춘절 9일 연휴(2/5 섣달그믐~2/13). 1/31·2/14 대체근무", src:"https://www.gov.cn/zhengce/content/202611/content_7085101.htm"},
+  {start:"2027-02-06", end:"2027-02-09", name:"설 연휴", cat:"holiday", impact:"mid", note:"설 연휴 2/6(토)~2/9(화), 2/9 대체공휴일(2027 월력요항). 2/5(금) 밤 = 출국 전날 공항 숙박 수요", src:"https://astro.kasi.re.kr/kor/life/post/calendarData?year=2027"},
+  {start:"2027-02-11", end:"2027-02-11", name:"일본 건국기념일", cat:"holiday", impact:"mid", note:"2/11(목) 건국기념일 — 2/12(금) 휴가 쓰면 4연휴", src:"https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html"},
+  {start:"2027-02-23", end:"2027-02-23", name:"일본 천황탄생일", cat:"holiday", impact:"low", note:"2/23(화) 천황탄생일 — 평일 단독 휴일이라 영향 약함", src:"https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html"},
+  {start:"2027-02-27", end:"2027-03-01", name:"삼일절 연휴", cat:"holiday", impact:"mid", note:"국내 3연휴 2/27(토)~3/1(월). 2/27 CHZZKON27과 겹침", src:"https://astro.kasi.re.kr/kor/life/post/calendarData?year=2027"},
+  {start:"2027-03-20", end:"2027-03-22", name:"일본 춘분 연휴", cat:"holiday", impact:"mid", note:"3/21(일) 춘분의 날 → 3/22(월) 대체휴일, 3/20~22 3연휴. PCPS6(3/18~22)와 겹침", src:"https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html"}
 ];
 HOLIDAY_RANGES.forEach(function(h){
   const parse=s=>{ const p=s.split('-').map(Number); return Date.UTC(p[0],p[1]-1,p[2]); };
@@ -981,6 +1027,12 @@ HOLIDAY_RANGES.forEach(function(h){
     else (EVENTS[k].hols=EVENTS[k].hols||[]).push(h);
   }
 });
+/* 날짜 메모(2026-12-29) — 이벤트는 아니지만 수요 참고가 되는 날. 월별 표 이벤트 열에 📝로 작게(상세는 툴팁). 이벤트일·신호엔 안 셈. */
+const DAY_MEMOS = {
+  "2027-01-15": {txt:"연박 가능일", note:"요네즈 켄시 공연(1/14·16·17) 사이 — 공연 없는 날이지만 1/14~17 연박 손님 수요 가능"},
+  "2027-02-05": {txt:"출국 전날 수요", note:"설 연휴(2/6~9) 시작 전날 밤 — 이른 출국 손님의 공항 근처 숙박 수요. 중국 춘절 연휴 첫날"}
+};
+Object.keys(DAY_MEMOS).forEach(function(k){ (EVENTS[k]=EVENTS[k]||{memoOnly:true}).memo=DAY_MEMOS[k]; });
 const POKER_BANDS = [
   {id:"APT",   name:"APT Incheon",             start:"2026-08-07", end:"2026-08-16", venue:"파라다이스 카지노", leadTime:"long",  strength:"low", note:"40억GTD·메인 8/9~15·2025 日엔트리 37.8%(1위)·대형국제 해외원정多. 포커 단독일은 장기수요 약함 — 8/8~9만 2PM 콘서트 겹쳐 강세였고 나머지 평일은 약했음"},
   {id:"AJPC",  name:"AJPC Samurai Circuit II", start:"2026-08-21", end:"2026-08-30", venue:"파라다이스 카지노", leadTime:"short", strength:"low",  note:"일본주최·전과정 日어진행·근거리/현지 임박예약 → 초반 저가허용, D-14~7 인상. 포커 단독일 장기수요 약함 — 8/22 강세는 콘서트(NCT)가 만드는 것이지 포커 아님"},
@@ -991,7 +1043,8 @@ const POKER_BANDS = [
   {id:"WPT",   name:"WPT Seoul",              start:"2026-10-30", end:"2026-11-09", venue:"인스파이어 YY Poker Club(신규 70테이블)", leadTime:"long",  strength:"low", note:"WPT 공식·인스파이어 신규 포커룸 개장 첫 대회. GOP와 기간 거의 겹침 = 포커 이중개최지만 포커 단독일 약함 원칙 유지"},
   {id:"AJPC3", name:"AJPC Samurai Circuit III",start:"2026-12-04", end:"2026-12-13", venue:"파라다이스 카지노", leadTime:"short", strength:"low", note:"SoMuchPoker 세부 일정 확인(11/9). 35개 이벤트. 메인 12/12(토) Day1 A·B → 12/13(일) 파이널, 참가비 165만. 하이롤러 12/7·10·11. 보장 상금 미발표. 12/12 이승철 콘서트와 메인 첫날 겹침, 12/5·6 YUURI(일본 원정)와 초반 겹침."},
   {id:"ASPT",  name:"ASPT KOREA 2027",        start:"2027-01-22", end:"2027-01-31", venue:"파라다이스 카지노", leadTime:"long",  strength:"low", note:"일본발 Asia Series Poker Tour. 메인 1/28(목)~31(일). 보장·참가비 미공개(10/28 기준). 일본인 참가 多 → 조기 예약 경향. 핵심 1/29(금)·30(토). 포커 단독 평일은 약함 원칙 유지. 같은 기간 APT Jeju Classic(제주)과 수요 분산 가능."},
-  {id:"INF",   name:"Infinity Poker Incheon 2027", start:"2027-03-05", end:"2027-03-14", venue:"파라다이스 카지노", leadTime:"long", strength:"low", note:"메인 150만·보장 6억, 총 보장 8억. UAE 주최 신규 투어 첫 대회."}
+  {id:"INF",   name:"Infinity Poker Incheon 2027", start:"2027-03-05", end:"2027-03-14", venue:"파라다이스 카지노", leadTime:"long", strength:"low", note:"메인 3/10~14(150만·보장 6억), 총 보장 8억. UAE 주최 신규 투어 첫 대회(Paradise City·Pokerfors 협업). 일본 전담팀 운영 → 일본 손님 비중 예상. 포커 단독 평일은 약함 원칙 유지."},
+  {id:"PCPS6", name:"Paradise City Poker Series S6", start:"2027-03-18", end:"2027-03-22", venue:"파라다이스 카지노", leadTime:"short", strength:"low", note:"세가사미 공동 개최. 일본 손님 多. 일본 춘분 3연휴(3/20~22)와 겹침 — 3/20(토)·21(일) 핵심. ※12/29 웹검색(한·일)에서 공식 발표 페이지를 찾지 못함 — 출처 확인 필요(사용자 제공 일정)."}
 ];
 function pokerBandOf(iso){
   const t=msKST(iso);
@@ -1110,6 +1163,7 @@ function eventCell(d){
     out+=(out?'<br>':'')+badge+(c2.venue&&c2.venue!=="미상"?'<span class="ev-venue">'+c2.venue+'</span>':'');
   }
   (e.hols||[]).forEach(function(h){ out+=(out?'<br>':'')+'<span class="evb ev-hol" title="'+esc(h.note)+'">🎌 '+h.name+'</span>'; });
+  if(e.memo) out+=(out?'<br>':'')+'<span class="evb ev-memo" title="'+esc(e.memo.note)+'">📝 '+e.memo.txt+'</span>';
   return out;
 }
 /* 저녁 스냅샷 화면 반영 — 아침 스캔(MKT_SNAPS/OUR_SNAPS 최신 키)보다 새 저녁 스냅샷이 있으면 월별 표에 저녁 값을 보여준다.
@@ -4780,8 +4834,8 @@ function renderDecision(){ renderDecHead(); renderDecTable(); renderDecFoot(); }
 renderEventCalendar();
 /* 월 탭 가시성 — 말일이 오늘보다 이전인 달(monthIsPast)은 탭을 아예 숨긴다(데이터는 TRACK에 그대로 남겨
    실적 비교에 쓴다). 날짜 규칙이라 11/1이 되면 10월 탭도 자동으로 사라진다. */
-const MONTH_TABS = [9,10,11,12,1];
-const ALL_TABS = ['m9','m10','m11','m12','m1','trend','evt','ops'];
+const MONTH_TABS = [9,10,11,12,1,2,3];
+const ALL_TABS = ['m9','m10','m11','m12','m1','m2','m3','trend','evt','ops'];
 MONTH_TABS.forEach(function(m){
   renderMonthTab(m, 'body-m'+m);
   document.getElementById('tab-m'+m).hidden = monthIsPast(m);
@@ -4796,12 +4850,12 @@ MONTH_TABS.forEach(function(m){
 })();
 /* 탭 번호(①②③…)는 보이는 탭만 세어 다시 매긴다 — 지난 달 탭이 숨었을 때 번호가 비지 않도록. */
 (function(){
-  const CIRCLED = ['①','②','③','④','⑤','⑥','⑦','⑧','⑨'];
+  const CIRCLED = ['①','②','③','④','⑤','⑥','⑦','⑧','⑨','⑩'];
   let i = 0;
   ALL_TABS.forEach(function(n){
     const btn = document.getElementById('tab-'+n);
     if(btn.hidden) return;
-    btn.textContent = CIRCLED[i++] + ' ' + btn.textContent.replace(/^[①-⑨]\s*/, '');
+    btn.textContent = CIRCLED[i++] + ' ' + btn.textContent.replace(/^[①-⑩]\s*/, '');
   });
 })();
 // 첫 화면은 현재 달. 현재 달 탭이 이미 지났거나 목록에 없으면 남아있는 가장 이른 달, 그것도 없으면 이벤트 캘린더.
