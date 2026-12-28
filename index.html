@@ -85,6 +85,8 @@
   /* 조회불가(UNLISTED) — 만실(빨강)·"-"(미스캔)·미확인과 구분되는 회색 점선 칩 */
   .unl{display:inline-block;font-size:10.5px;font-weight:600;color:#6b7280;background:#f1f2f4;border:1px dashed #9ca3af;border-radius:4px;padding:0 4px;white-space:nowrap;cursor:help;}
   .unl-h{display:block;font-size:9.5px;font-weight:600;color:#6b7280;white-space:nowrap;}
+  th.th-unl{text-decoration:underline dotted #9ca3af;text-underline-offset:3px;cursor:help;}
+  .unk{color:#9ca3af;font-size:10.5px;font-weight:600;}   /* 미확인 — 조회했는데 못 봄 */
   th.our,td.our{white-space:nowrap;width:1%;}
   .sig-up .recsig{color:#c0392b;} .sig-down .recsig{color:#0a8754;} .sig-mid .recsig{color:#c2780c;} .sig-flat .recsig{color:#6b7280;}
   td.our.sig-up{color:#c0392b;} td.our.sig-down{color:#0a8754;}
@@ -287,7 +289,7 @@
   </div>
 
   <div id="upcoming"></div>
-  <p class="cap">경쟁사 7곳 가격 표시(부킹 5곳+아고다 2곳) — <span class="so">만실</span>=완전매진, <span class="gap-na">-</span>=데이터 없음(스캔 안 함/미확정). 부킹·아고다 잔여칸(✏️)은 자유 입력 후 이 브라우저에 자동 저장됨(수정하면 ✓ 표시). 우리 현재가는 표시가 / 실제가(손님 결제가: D-3 이내 ×0.75, D-4 이상 ×0.80) 병기. 🟠🔴🟢🎯 배지는 hover(툴팁)로 상세 설명.</p>
+  <p class="cap">경쟁사 7곳 가격 표시(부킹 5곳+아고다 2곳) — <span class="so">만실</span>=완전매진, <span class="gap-na">-</span>=리스팅 사라짐(조회불가 — 사라진 날짜는 열 머리글에 마우스), 빈칸=미스캔(조회 안 함), <span class="unk">미확인</span>=조회했는데 못 봄. 부킹·아고다 잔여칸(✏️)은 자유 입력 후 이 브라우저에 자동 저장됨(수정하면 ✓ 표시). 우리 현재가는 표시가 / 실제가(손님 결제가: D-3 이내 ×0.75, D-4 이상 ×0.80) 병기. 🟠🔴🟢🎯 배지는 hover(툴팁)로 상세 설명.</p>
 
   <div class="tabs">
     <button id="tab-m9" class="tab">① 9월</button>
@@ -368,7 +370,7 @@
   </div>
 
   <div id="panel-m2" class="panel" hidden>
-    <h2>2월(2027) <span class="cap-inline">오늘 이후 날짜만 표시</span> <span class="cap-inline">· 우리·경쟁사 데이터 미스캔(전부 "-")</span></h2>
+    <h2>2월(2027) <span class="cap-inline">오늘 이후 날짜만 표시</span> <span class="cap-inline">· 경쟁사 기준 12/29(전수 조사) · 우리 미스캔</span></h2>
     <table class="montable"><thead>
       <tr class="grouprow"><th class="date"></th>
           <th colspan="6" class="grp-bk">부킹닷컴</th>
@@ -381,7 +383,7 @@
   </div>
 
   <div id="panel-m3" class="panel" hidden>
-    <h2>3월(2027) <span class="cap-inline">오늘 이후 날짜만 표시</span> <span class="cap-inline">· 우리·경쟁사 데이터 미스캔(전부 "-")</span></h2>
+    <h2>3월(2027) <span class="cap-inline">오늘 이후 날짜만 표시</span> <span class="cap-inline">· 경쟁사 기준 12/29(행사일 3/6·7·13·14·19~21만, 나머지 빈칸=미스캔) · 우리 미스캔</span></h2>
     <div class="mon-memo">📝 3월 말 Young K 솔로투어 피날레(네이버 아레나, 날짜 미정) — 날짜 발표되면 EVENTS에 추가</div>
     <table class="montable"><thead>
       <tr class="grouprow"><th class="date"></th>
@@ -517,13 +519,13 @@
 <script>
 /* ── 날짜 상수·환율 ─────────────────────────────────────── */
 // 데이터 기준일 6종 — 서로 독립적으로 관리(각 커밋은 해당하는 ASOF_*만 갱신, 나머지는 건드리지 않는다).
-const ASOF_PRICE = "2026-12-10";   // 가격 스캔(MCP 가격만 빠르게) 마지막 갱신일
-const ASOF_STOCK = "2026-12-10";   // 브라우저 잔여 실측(요청 시에만 2주치) 마지막 갱신일
+const ASOF_PRICE = "2026-12-29";   // 가격 스캔(MCP 가격만 빠르게) 마지막 갱신일
+const ASOF_STOCK = "2026-12-29";   // 브라우저 잔여 실측(요청 시에만 2주치) 마지막 갱신일
 const ASOF_EVENT = "2026-12-29";   // 이벤트 캘린더(EVENTS/POKER_EVENTS/POKER_BANDS) 마지막 점검일
-const ASOF_AGODA = "2026-12-10";   // 아고다 2곳(고고·인천공항게하) 가격 스캔 마지막 갱신일
-const ASOF_AGODA_STOCK = "2026-12-10";   // 아고다 2곳(고고·인천공항게하) 잔여(2인 독립실 최저가 요금제 기준) 브라우저 실측 마지막 갱신일. 자유입력(AGODA_AVAIL)으로 언제든 덮어쓸 수 있음.
+const ASOF_AGODA = "2026-12-29";   // 아고다 2곳(고고·인천공항게하) 가격 스캔 마지막 갱신일
+const ASOF_AGODA_STOCK = "2026-12-29";   // 아고다 2곳(고고·인천공항게하) 잔여(2인 독립실 최저가 요금제 기준) 브라우저 실측 마지막 갱신일. 자유입력(AGODA_AVAIL)으로 언제든 덮어쓸 수 있음.
 const ASOF_OURS_FAR = "2026-12-10";   // 12·1월 우리 현황(부킹 캘린더 캡처) 마지막 갱신일 — ASOF_OURS(11월 매일)와 독립
-const ASOF_FAR = "2026-11-23";     // 12·1월 경쟁사 주간 기준선(매주 월요일 아침 12/1~1/31 전수 스캔) 마지막 갱신일 — 위 6종과 독립
+const ASOF_FAR = "2026-12-29";     // 12·1월 경쟁사 주간 기준선(매주 월요일 아침 12/1~1/31 전수 스캔) 마지막 갱신일 — 위 6종과 독립
 // 매일 스캔 범위 끝 — 아침·저녁 경쟁사·우리 스캔·결정표는 이 날까지. 그 뒤는 ASOF_FAR 주간 기준선.
 //   2026-10-28 11/30으로 시작 → 2026-12-01 12/31로 연장(12월부터 매일 스캔이 12월 숙박일을 다루므로 — 11/30이면 12/1 결정표가 비어 버림).
 const SCAN_END = "2026-12-31";
@@ -531,16 +533,18 @@ const SCAN_END = "2026-12-31";
 //   만실(n:0)·미확인(null)과 다른 세 번째 상태. since 이후 스냅샷·TRACK 칸은 {unlisted:true}. 다시 잡히면 여기서 지우고 "복귀 M/D" 기록.
 //   신규 숙소는 추가하지 않는다(사용자 결정 2026-11-13).
 const UNLISTED = {
-  gh:   {since:"2026-12-10", how:"리다이렉트", plat:"부킹"},   // 12/10 저녁 스캔부터 숙소 페이지 → 검색결과(closed_msg=13790670), MCP 전 날짜 결과 없음(12/10 아침까지는 정상 — 아침 스냅샷 값은 그대로 두지만 since 규칙상 12/10 키부터 조회불가로 보임)
+  gh:   {since:"2026-12-10", how:"리다이렉트", plat:"부킹"}   // 12/10 저녁 스캔부터 숙소 페이지 → 검색결과(closed_msg=13790670), MCP 전 날짜 결과 없음(12/10 아침까지는 정상 — 아침 스냅샷 값은 그대로 두지만 since 규칙상 12/10 키부터 조회불가로 보임)
   // gd(굿데이): 부킹 11/13~12/10 리다이렉트로 조회불가 → 복귀 12/11(채널 변경: 익스피디아 h15450662 = 호텔스닷컴 ho601017). 부킹 기간 스냅샷 칸은 {unlisted:true}로 남아 있음(비교 제외), 12/11부터 익스피디아 값 기록
   // gogo(아고다 고고하우스): 11/11~12/1 404로 조회불가 → 복귀 12/2(직접 URL 정상·시작가 표시). 그 사이 스냅샷 칸은 {unlisted:true}로 남아 있음
-  as:   {since:"2026-11-09", how:"예약불가",   plat:"부킹"}    // 페이지는 있으나 "예약하실 수 없습니다"로 전 날짜 예약 불가
+  // as(에어포트스테이): 부킹 11/9~12/28 예약불가로 조회불가 → 복귀 12/29(부킹 정상 예약, MCP 객실 조회됨). 그 사이 스냅샷·TRACK 칸은 {unlisted:true}로 남아 있음
 };
 // 스냅샷 칸이 조회불가인지 — 칸 자체가 {unlisted:true}이거나, 스캔일(day)이 UNLISTED since 이후
 function unlIn(s,k,day){ return !!((s && s[k] && s[k].unlisted) || (UNLISTED[k] && day && day>=UNLISTED[k].since)); }
 function unlTag(k){ const u=UNLISTED[k]; return u ? '조회불가 '+mdShort(u.since)+'~' : '조회불가'; }   // UNLISTED에서 빠진(복귀한) 숙소의 옛 칸 = 그 스캔 시점에 조회불가
 function unlTitle(k){ const u=UNLISTED[k]; if(!u) return '그 스캔 시점엔 조회불가 — 지금은 복귀(채널 변경 포함)'; return u.plat+'에서 숙소가 조회되지 않음('+u.how+') — '+mdShort(u.since)+'부터. 만실·미확인과 다른 상태(시장에서 빠진 공급)'; }
-function unlCell(k){ return '<span class="unl" title="'+unlTitle(k)+'">'+unlTag(k)+'</span>'; }
+// 2026-12-29 표시 규칙: 리스팅이 사라진 숙소 칸은 "-"만(문구·날짜 없음). 사라진 날짜는 열 머리글 툴팁(thUnl)에만.
+//   "-"=조회불가(리스팅 사라짐) · 빈칸=미스캔(조회 안 함) · "미확인"=조회했는데 못 봄 · 만실=매진
+function unlCell(k){ return '<span class="gap-na unl-dash">-</span>'; }
 const ASOF_OURS = "2026-12-10";    // 우리 숙소(TRACK[*].our) 잔여·현재가 마지막 갱신일(Sirvoy 실재고/스크린샷 기준)
 // 실제가(손님 결제가) — 2단 할인(2026-10-29, 단일 20%·netRate 대체): 체크인까지 D=0~3일 ×0.75, D≥4 ×0.80.
 // D는 공용 날짜 함수 dISO()(연도 처리 포함)로 오늘(TODAY_KST) 기준 계산.
@@ -708,41 +712,76 @@ const TRACK = {
   "12/26": {dow:"토",t:"wknd", comp:{gh:{p:180000,n:3},gd:{unlisted:true},hu:{p:200000,n:10},bw:{p:237150,r:"na"},as:{unlisted:true},gogoB:{p:null,r:"so"}}, our:{ourN:12,cur:300000,priceNote:"12/9 재설정 386,000→300,000"}},
   "12/27": {dow:"일",t:"wknd", comp:{gh:{p:74250,n:1},gd:{unlisted:true},hu:{p:160000,n:15},bw:{p:183600,r:"na"},as:{unlisted:true},gogoB:{p:105000,n:15}}, our:{ourN:13,cur:120000,priceNote:"12/9 재설정 386,000→120,000"}},
   "12/28": {dow:"월",t:"wkdy", comp:{gh:{p:81900,n:6},gd:{unlisted:true},hu:{p:120000,n:22,approx:true},bw:{p:172040,r:"na"},as:{unlisted:true}}, our:{ourN:13,cur:120000,priceNote:"12/9 재설정 150,000→120,000"}},
-  "12/29": {dow:"화",t:"wkdy", comp:{gh:{p:81900,n:2},gd:{unlisted:true},hu:{p:120000,n:21,approx:true},bw:{p:172040,r:"na"},as:{unlisted:true}}, our:{ourN:13,cur:120000,priceNote:"12/9 재설정 150,000→120,000"}},
-  "12/30": {dow:"수",t:"wkdy", comp:{gh:{p:81900,n:2},gd:{unlisted:true},hu:{p:160000,n:23,approx:true},bw:{p:172040,r:"na"},as:{unlisted:true}}, our:{ourN:13,cur:120000,priceNote:"12/9 재설정 150,000→120,000"}},
-  "12/31": {dow:"목",t:"wkdy", comp:{gh:{p:101250,n:4},gd:{unlisted:true},hu:{p:180000,n:16},bw:{p:279650,r:"na"},as:{unlisted:true},gogoB:{p:105000,n:14}}, our:{ourN:12,cur:250000,priceNote:"12/9 재설정 300,000→250,000"}},
+  "12/29": {dow:"화",t:"wkdy", comp:{gh:{unlisted:true},gd:{p:80000,n:6},hu:{p:120000,n:16},bw:{p:172550,r:"na"},as:{p:65000,n:1},gogoB:{p:92650,n:10}}, our:{ourN:13,cur:120000,priceNote:"12/9 재설정 150,000→120,000"}},
+  "12/30": {dow:"수",t:"wkdy", comp:{gh:{unlisted:true},gd:{p:80000,n:4},hu:{p:120000,n:15},bw:{p:172550,r:"na"},as:{p:null,r:"so"},gogoB:{p:97750,n:11}}, our:{ourN:13,cur:120000,priceNote:"12/9 재설정 150,000→120,000"}},
+  "12/31": {dow:"목",t:"wkdy", comp:{gh:{unlisted:true},gd:{p:80000,n:2},hu:{p:180000,n:3},bw:{p:231200,r:"na"},as:{p:null,r:"so"},gogoB:{p:97750,n:5}}, our:{ourN:12,cur:250000,priceNote:"12/9 재설정 300,000→250,000"}},
   /* 1월(2027) — 경쟁사는 12월과 같은 주간 기준선(ASOF_FAR). 우리(our)=부킹 캘린더 11/2 캡처(ASOF_OURS_FAR). 요일은 2027년 달력. */
-  "1/1": {dow:"금",t:"wknd", comp:{gh:{p:180000,n:4},gd:{unlisted:true},hu:{p:180000,n:16,approx:true},bw:{p:null,r:"so"},as:{unlisted:true}}, our:{ourN:11,cur:250000,priceNote:"12/3 첫 확인 250,000(부킹 캘린더)"}},
-  "1/2": {dow:"토",t:"wknd", comp:{gh:{p:180000,n:2},gd:{unlisted:true},hu:{p:180000,n:16},bw:{p:193545,r:"na"},as:{unlisted:true}}, our:{ourN:11,cur:250000}},
-  "1/3": {dow:"일",t:"wknd", comp:{gh:{p:88200,n:9},gd:{unlisted:true},hu:{p:180000,n:19,approx:true},bw:{p:193545,r:"na"},as:{unlisted:true}}, our:{ourN:12,cur:110000}},
-  "1/4": {dow:"월",t:"wkdy", comp:{gh:{p:88200,n:10},gd:{unlisted:true},hu:{p:120000,n:23,approx:true},bw:{p:161288,r:"na"},as:{unlisted:true}}, our:{ourN:11,cur:110000}},
-  "1/5": {dow:"화",t:"wkdy", comp:{gh:{p:88200,n:9},gd:{unlisted:true},hu:{p:120000,n:28,approx:true},bw:{p:161288,r:"na"},as:{unlisted:true}}, our:{ourN:11,cur:110000}},
-  "1/6": {dow:"수",t:"wkdy", comp:{gh:{p:88200,n:9},gd:{unlisted:true},hu:{p:120000,n:25,approx:true},bw:{p:161288,r:"na"},as:{unlisted:true}}, our:{ourN:11,cur:110000}},
-  "1/7": {dow:"목",t:"wkdy", comp:{gh:{p:88200,n:11},gd:{unlisted:true},hu:{p:120000,n:26,approx:true},bw:{p:172040,r:"na"},as:{unlisted:true}}, our:{ourN:13,cur:170000,priceNote:"12/9 확인 110,000→170,000(변경일 모름 — 직전 캡처는 11월)"}},
-  "1/8": {dow:"금",t:"wknd", comp:{gh:{p:180000,n:2},gd:{unlisted:true},hu:{p:350000,n:4},bw:{p:237150,r:"na"},as:{unlisted:true},gogoB:{p:105000,n:7}}, our:{ourN:9,cur:280000,priceNote:"12/10 확인 150,000→280,000(변경일 모름 — 직전 캡처는 11/2)"}},
-  "1/9": {dow:"토",t:"wknd", comp:{gh:{p:180000,n:1},gd:{unlisted:true},hu:{p:350000,n:1},bw:{p:null,r:"so"},as:{unlisted:true},gogoB:{p:null,r:"so"}}, our:{ourN:5,cur:370000,priceNote:"12/10 확인 200,000→370,000(변경일 모름 — 직전 캡처는 11/2)",curNote:"조기 판매 급증 — 이벤트 확인"}},
-  "1/10": {dow:"일",t:"wknd", comp:{gh:{p:99000,n:3},gd:{unlisted:true},hu:{p:160000,n:5},bw:{p:null,r:"so"},as:{unlisted:true},gogoB:{p:85000,n:6}}, our:{ourN:13,cur:110000}},
-  "1/11": {dow:"월",t:"wkdy", comp:{gh:{p:88200,n:8},gd:{unlisted:true},hu:{p:120000,n:22,approx:true},bw:{p:161500,r:"na"},as:{unlisted:true},gogoB:{p:80000,n:17,approx:true}}, our:{ourN:13,cur:110000}},
-  "1/12": {dow:"화",t:"wkdy", comp:{gh:{p:88200,n:9},gd:{unlisted:true},hu:{p:120000,n:23,approx:true},bw:{p:189750,r:"na"},as:{unlisted:true}}, our:{ourN:13,cur:110000}},
-  "1/13": {dow:"수",t:"wkdy", comp:{gh:{p:88200,n:10},gd:{unlisted:true},hu:{p:120000,n:22,approx:true},bw:{p:189750,r:"na"},as:{unlisted:true}}, our:{ourN:13,cur:110000}},
-  "1/14": {dow:"목",t:"wkdy", comp:{gh:{p:88200,n:9},gd:{unlisted:true},hu:{p:120000,n:25,approx:true},bw:{p:164450,r:"na"},as:{unlisted:true}}, our:{ourN:13,cur:110000}},
-  "1/15": {dow:"금",t:"wknd", comp:{gh:{p:117000,n:10},gd:{unlisted:true},hu:{p:140000,n:22,approx:true},bw:{p:227700,r:"na"},as:{unlisted:true}}, our:{ourN:12,cur:150000}},
-  "1/16": {dow:"토",t:"wknd", comp:{gh:{p:180000,n:9},gd:{unlisted:true},hu:{p:140000,n:16,approx:true},bw:{p:227700,r:"na"},as:{unlisted:true}}, our:{ourN:10,cur:250000}},
-  "1/17": {dow:"일",t:"wknd", comp:{gh:{p:88200,n:10},gd:{unlisted:true},hu:{p:120000,n:24,approx:true},bw:{p:227700,r:"na"},as:{unlisted:true}}, our:{ourN:13,cur:110000}},
-  "1/18": {dow:"월",t:"wkdy", comp:{gh:{p:88200,n:11},gd:{unlisted:true},hu:{p:120000,n:27,approx:true},bw:{p:151800,r:"na"},as:{unlisted:true}}, our:{ourN:13,cur:110000}},
-  "1/19": {dow:"화",t:"wkdy", comp:{gh:{p:88200,n:9},gd:{unlisted:true},hu:{p:120000,n:26,approx:true},bw:{p:151800,r:"na"},as:{unlisted:true}}, our:{ourN:13,cur:110000}},
-  "1/20": {dow:"수",t:"wkdy", comp:{gh:{p:88200,n:11},gd:{unlisted:true},hu:{p:120000,n:27,approx:true},bw:{p:151800,r:"na"},as:{unlisted:true}}, our:{ourN:13,cur:110000}},
-  "1/21": {dow:"목",t:"wkdy", comp:{gh:{p:99000,n:4},gd:{unlisted:true},hu:{p:140000,n:25,approx:true},bw:{p:227700,r:"na"},as:{unlisted:true}}, our:{ourN:13,cur:250000}},
-  "1/22": {dow:"금",t:"wknd", comp:{gh:{p:null,r:"so"},gd:{unlisted:true},hu:{p:350000,n:1},bw:{p:null,r:"so"},as:{unlisted:true}}, our:{ourN:13,cur:250000}},
-  "1/23": {dow:"토",t:"wknd", comp:{gh:{p:null,r:"so"},gd:{unlisted:true},hu:{p:null,r:"so"},bw:{p:null,r:"so"},as:{unlisted:true}}, our:{ourN:13,cur:250000}},
-  "1/24": {dow:"일",t:"wknd", comp:{gh:{p:99000,n:3},gd:{unlisted:true},hu:{p:160000,n:15,approx:true},bw:{p:null,r:"so"},as:{unlisted:true}}, our:{ourN:13,cur:250000}},
-  "1/25": {dow:"월",t:"wkdy", comp:{gh:{p:88200,n:10},gd:{unlisted:true},hu:{p:120000,n:28,approx:true},bw:{p:177100,r:"na"},as:{unlisted:true}}, our:{ourN:13,cur:250000}},
-  "1/26": {dow:"화",t:"wkdy", comp:{gh:{p:88200,n:7},gd:{unlisted:true},hu:{p:120000,n:27,approx:true},bw:{p:177100,r:"na"},as:{unlisted:true}}, our:{ourN:13,cur:250000}},
-  "1/27": {dow:"수",t:"wkdy", comp:{gh:{p:88200,n:9},gd:{unlisted:true},hu:{p:120000,n:27,approx:true},bw:{p:177100,r:"na"},as:{unlisted:true}}, our:{ourN:13,cur:250000}},
-  "1/28": {dow:"목",t:"wkdy", comp:{gh:{p:99000,n:6},gd:{unlisted:true},hu:{p:120000,n:26,approx:true},bw:{p:177100,r:"na"},as:{unlisted:true}}, our:{ourN:13,cur:250000}},
-  "1/29": {dow:"금",t:"wknd", comp:{gh:{p:117000,n:9},gd:{unlisted:true},hu:{p:180000,n:26,approx:true},bw:{p:227700,r:"na"},as:{unlisted:true}}, our:{ourN:13,cur:250000}},
-  "1/30": {dow:"토",t:"wknd", comp:{gh:{p:117000,n:8},gd:{unlisted:true},hu:{p:180000,n:25,approx:true},bw:{p:227700,r:"na"},as:{unlisted:true}}, our:{ourN:13,cur:250000}},
-  "1/31": {dow:"일",t:"wknd", comp:{gh:{p:88200,n:7},gd:{unlisted:true},hu:{p:120000,n:24,approx:true},bw:{p:215050,r:"na"},as:{unlisted:true}}, our:{ourN:13,cur:110000}}
+  "1/1": {dow:"금",t:"wknd", comp:{gh:{unlisted:true},gd:{p:120000,n:4},hu:{p:180000,n:3},bw:{p:253300,r:"na"},as:{p:119000,n:1},gogoB:{p:138000,n:2}}, our:{ourN:11,cur:250000,priceNote:"12/3 첫 확인 250,000(부킹 캘린더)"}},
+  "1/2": {dow:"토",t:"wknd", comp:{gh:{unlisted:true},gd:{p:120000,n:4},hu:{p:350000,n:3},bw:{p:253300,r:"na"},as:{p:null,r:"so"},gogoB:{p:null,r:"so"}}, our:{ourN:11,cur:250000}},
+  "1/3": {dow:"일",t:"wknd", comp:{gh:{unlisted:true},gd:{p:80000,n:4},hu:{p:120000,n:19,approx:true},bw:{p:226100,r:"na"},as:{p:63000,n:3},gogoB:{p:74800,n:11}}, our:{ourN:12,cur:110000}},
+  "1/4": {dow:"월",t:"wkdy", comp:{gh:{unlisted:true},gd:{p:80000,n:4},hu:{p:120000,n:18,approx:true},bw:{p:161500,r:"na"},as:{p:63000,n:2},gogoB:{p:74800,n:13}}, our:{ourN:11,cur:110000}},
+  "1/5": {dow:"화",t:"wkdy", comp:{gh:{unlisted:true},gd:{p:80000,n:4},hu:{p:120000,n:24,approx:true},bw:{p:161500,r:"na"},as:{p:63000,n:1},gogoB:{p:74800,n:11}}, our:{ourN:11,cur:110000}},
+  "1/6": {dow:"수",t:"wkdy", comp:{gh:{unlisted:true},gd:{p:70000,n:9},hu:{p:120000,n:25,approx:true},bw:{p:161500,r:"na"},as:{p:63000,n:2},gogoB:{p:74800,n:16,approx:true}}, our:{ourN:11,cur:110000}},
+  "1/7": {dow:"목",t:"wkdy", comp:{gh:{unlisted:true},gd:{p:120000,n:3},hu:{p:120000,n:23,approx:true},bw:{p:172550,r:"na"},as:{p:63000,n:4},gogoB:{p:70550,n:15}}, our:{ourN:13,cur:170000,priceNote:"12/9 확인 110,000→170,000(변경일 모름 — 직전 캡처는 11월)"}},
+  "1/8": {dow:"금",t:"wknd", comp:{gh:{unlisted:true},gd:{p:120000,n:2},hu:{p:180000,n:6},bw:{p:243100,r:"na"},as:{p:119000,n:2},gogoB:{p:174000,n:3}}, our:{ourN:9,cur:280000,priceNote:"12/10 확인 150,000→280,000(변경일 모름 — 직전 캡처는 11/2)"}},
+  "1/9": {dow:"토",t:"wknd", comp:{gh:{unlisted:true},gd:{p:180000,n:1},hu:{p:350000,n:1},bw:{p:258400,r:"na"},as:{p:140000,n:1},gogoB:{p:null,r:"so"}}, our:{ourN:5,cur:370000,priceNote:"12/10 확인 200,000→370,000(변경일 모름 — 직전 캡처는 11/2)",curNote:"조기 판매 급증 — 이벤트 확인"}},
+  "1/10": {dow:"일",t:"wknd", comp:{gh:{unlisted:true},gd:{p:120000,n:2},hu:{p:180000,n:2},bw:{p:221000,r:"na"},as:{p:63000,n:3},gogoB:{p:null,r:"so"}}, our:{ourN:13,cur:110000}},
+  "1/11": {dow:"월",t:"wkdy", comp:{gh:{unlisted:true},gd:{p:120000,n:3},hu:{p:120000,n:18,approx:true},bw:{p:161500,r:"na"},as:{p:63000,n:2},gogoB:{p:88000,n:12}}, our:{ourN:13,cur:110000}},
+  "1/12": {dow:"화",t:"wkdy", comp:{gh:{unlisted:true},gd:{p:140000,n:1},hu:{p:120000,n:18,approx:true},bw:{p:161500,r:"na"},as:{p:63000,n:1},gogoB:{p:88000,n:9}}, our:{ourN:13,cur:110000}},
+  "1/13": {dow:"수",t:"wkdy", comp:{gh:{unlisted:true},gd:{p:70000,n:8},hu:{p:140000,n:15},bw:{p:161500,r:"na"},as:{p:63000,n:2},gogoB:{p:88000,n:15,approx:true}}, our:{ourN:13,cur:110000}},
+  "1/14": {dow:"목",t:"wkdy", comp:{gh:{unlisted:true},gd:{p:70000,n:4},hu:{p:160000,n:7},bw:{p:172550,r:"na"},as:{p:99000,n:1},gogoB:{p:88000,n:8}}, our:{ourN:13,cur:110000}},
+  "1/15": {dow:"금",t:"wknd", comp:{gh:{unlisted:true},gd:{p:100000,n:8},hu:{p:160000,n:13},bw:{p:215050,r:"na"},as:{p:119000,n:3},gogoB:{p:128000,n:6}}, our:{ourN:12,cur:150000}},
+  "1/16": {dow:"토",t:"wknd", comp:{gh:{unlisted:true},gd:{p:100000,n:8},hu:{p:160000,n:15,approx:true},bw:{p:243100,r:"na"},as:{p:119000,n:2},gogoB:{p:133000,n:5}}, our:{ourN:10,cur:250000}},
+  "1/17": {dow:"일",t:"wknd", comp:{gh:{unlisted:true},gd:{p:100000,n:4},hu:{p:120000,n:17},bw:{p:215050,r:"na"},as:{p:64800,n:3},gogoB:{p:88000,n:11}}, our:{ourN:13,cur:110000}},
+  "1/18": {dow:"월",t:"wkdy", comp:{gh:{unlisted:true},gd:{p:80000,n:8},hu:{p:120000,n:23,approx:true},bw:{p:151300,r:"na"},as:{p:64800,n:2},gogoB:{p:88000,n:13}}, our:{ourN:13,cur:110000}},
+  "1/19": {dow:"화",t:"wkdy", comp:{gh:{unlisted:true},gd:{p:80000,n:8},hu:{p:120000,n:25,approx:true},bw:{p:151300,r:"na"},as:{p:64800,n:3},gogoB:{p:83000,n:17,approx:true}}, our:{ourN:13,cur:110000}},
+  "1/20": {dow:"수",t:"wkdy", comp:{gh:{unlisted:true},gd:{p:100000,n:8},hu:{p:120000,n:27,approx:true},bw:{p:151300,r:"na"},as:{p:64800,n:3},gogoB:{p:83000,n:15}}, our:{ourN:13,cur:110000}},
+  "1/21": {dow:"목",t:"wkdy", comp:{gh:{unlisted:true},gd:{p:160001,n:5},hu:{p:140000,n:26,approx:true},bw:{p:272000,r:"na"},as:{p:null,r:"so"},gogoB:{p:129000,n:5}}, our:{ourN:13,cur:250000}},
+  "1/22": {dow:"금",t:"wknd", comp:{gh:{unlisted:true},gd:{p:160001,n:4},hu:{p:200000,n:5},bw:{p:304000,r:"na"},as:{p:null,r:"so"},gogoB:{p:null,r:"so"}}, our:{ourN:13,cur:250000}},
+  "1/23": {dow:"토",t:"wknd", comp:{gh:{unlisted:true},gd:{p:200000,n:2},hu:{p:350000,n:4},bw:{p:304000,r:"na"},as:{p:null,r:"so"},gogoB:{p:null,r:"so"}}, our:{ourN:13,cur:250000}},
+  "1/24": {dow:"일",t:"wknd", comp:{gh:{unlisted:true},gd:{p:140000,n:7},hu:{p:180000,n:12},bw:{p:279000,r:"na"},as:{p:null,r:"so"},gogoB:{p:121000,n:2}}, our:{ourN:13,cur:250000}},
+  "1/25": {dow:"월",t:"wkdy", comp:{gh:{unlisted:true},gd:{p:80000,n:8},hu:{p:120000,n:28,approx:true},bw:{p:161500,r:"na"},as:{p:64800,n:2},gogoB:{p:88000,n:16,approx:true}}, our:{ourN:13,cur:250000}},
+  "1/26": {dow:"화",t:"wkdy", comp:{gh:{unlisted:true},gd:{p:80000,n:8},hu:{p:120000,n:25,approx:true},bw:{p:161500,r:"na"},as:{p:null,r:"so"},gogoB:{p:88000,n:13}}, our:{ourN:13,cur:250000}},
+  "1/27": {dow:"수",t:"wkdy", comp:{gh:{unlisted:true},gd:{p:80000,n:8},hu:{p:120000,n:27,approx:true},bw:{p:161500,r:"na"},as:{p:64800,n:2},gogoB:{p:88000,n:14}}, our:{ourN:13,cur:250000}},
+  "1/28": {dow:"목",t:"wkdy", comp:{gh:{unlisted:true},gd:{p:80000,n:8},hu:{p:120000,n:27,approx:true},bw:{p:161500,r:"na"},as:{p:null,r:"so"},gogoB:{p:88000,n:10}}, our:{ourN:13,cur:250000}},
+  "1/29": {dow:"금",t:"wknd", comp:{gh:{unlisted:true},gd:{p:120000,n:8},hu:{p:160000,n:24,approx:true},bw:{p:237150,r:"na"},as:{p:119000,n:2},gogoB:{p:129000,n:8}}, our:{ourN:13,cur:250000}},
+  "1/30": {dow:"토",t:"wknd", comp:{gh:{unlisted:true},gd:{p:120000,n:8},hu:{p:180000,n:18},bw:{p:247350,r:"na"},as:{p:119000,n:1},gogoB:{p:null,r:"so"}}, our:{ourN:13,cur:250000}},
+  "1/31": {dow:"일",t:"wknd", comp:{gh:{unlisted:true},gd:{p:80000,n:7},hu:{p:120000,n:22,approx:true},bw:{p:183600,r:"na"},as:{p:null,r:"so"},gogoB:{p:100000,n:8}}, our:{ourN:13,cur:110000}},
+  "2/1": {dow:"월",t:"wkdy", comp:{gh:{unlisted:true},gd:{p:80000,n:8},hu:{p:120000,n:28,approx:true},bw:{p:151300,r:"na"},as:{p:67500,n:1},gogoB:{p:88000,n:16,approx:true}}},
+  "2/2": {dow:"화",t:"wkdy", comp:{gh:{unlisted:true},gd:{p:80000,n:8},hu:{p:120000,n:25,approx:true},bw:{p:151300,r:"na"},as:{p:67500,n:2},gogoB:{p:88000,n:9}}},
+  "2/3": {dow:"수",t:"wkdy", comp:{gh:{unlisted:true},gd:{p:80000,n:8},hu:{p:120000,n:27,approx:true},bw:{p:172550,r:"na"},as:{p:67500,n:3},gogoB:{p:88000,n:14}}},
+  "2/4": {dow:"목",t:"wkdy", comp:{gh:{unlisted:true},gd:{p:140000,n:8},hu:{p:140000,n:24,approx:true},bw:{p:193800,r:"na"},as:{p:67500,n:2},gogoB:{p:88000,n:15,approx:true}}},
+  "2/5": {dow:"금",t:"wknd", comp:{gh:{unlisted:true},gd:{p:160001,n:8},hu:{p:180000,n:19,approx:true},bw:{p:231200,r:"na"},as:{p:119000,n:1},gogoB:{p:118000,n:14}}},
+  "2/6": {dow:"토",t:"wknd", comp:{gh:{unlisted:true},gd:{p:160001,n:8},hu:{p:180000,n:23,approx:true},bw:{p:243100,r:"na"},as:{p:119000,n:1},gogoB:{p:126000,n:9}}},
+  "2/7": {dow:"일",t:"wknd", comp:{gh:{unlisted:true},gd:{p:120000,n:8},hu:{p:140000,n:24,approx:true},bw:{p:231200,r:"na"},as:{p:67500,n:2},gogoB:{p:118000,n:17,approx:true}}},
+  "2/8": {dow:"월",t:"wkdy", comp:{gh:{unlisted:true},gd:{p:120000,n:8},hu:{p:140000,n:28,approx:true},bw:{p:231200,r:"na"},as:{p:67500,n:1},gogoB:{p:118000,n:17,approx:true}}},
+  "2/9": {dow:"화",t:"wkdy", comp:{gh:{unlisted:true},gd:{p:120000,n:8},hu:{p:120000,n:28,approx:true},bw:{p:183600,r:"na"},as:{p:67500,n:3},gogoB:{p:118000,n:17,approx:true}}},
+  "2/10": {dow:"수",t:"wkdy", comp:{gh:{unlisted:true},gd:{p:80000,n:8},hu:{p:120000,n:27,approx:true},bw:{p:145350,r:"na"},as:{p:67500,n:3},gogoB:{p:118000,n:18,approx:true}}},
+  "2/11": {dow:"목",t:"wkdy", comp:{gh:{unlisted:true},gd:{p:80000,n:8},hu:{p:120000,n:23,approx:true},bw:{p:145350,r:"na"},as:{p:67500,n:1},gogoB:{p:118000,n:17,approx:true}}},
+  "2/12": {dow:"금",t:"wknd", comp:{gh:{unlisted:true},gd:{p:120000,n:7},hu:{p:180000,n:24,approx:true},bw:{p:226100,r:"na"},as:{p:null,r:"so"},gogoB:{p:118000,n:13}}},
+  "2/13": {dow:"토",t:"wknd", comp:{gh:{unlisted:true},gd:{p:160001,n:8},hu:{p:180000,n:13},bw:{p:237150,r:"na"},as:{p:null,r:"so"},gogoB:{p:141000,n:3}}},
+  "2/14": {dow:"일",t:"wknd", comp:{gh:{unlisted:true},gd:{p:80000,n:8},hu:{p:120000,n:27,approx:true},bw:{p:204850,r:"na"},as:{p:67500,n:2},gogoB:{p:83000,n:18,approx:true}}},
+  "2/15": {dow:"월",t:"wkdy", comp:{gh:{unlisted:true},gd:{p:80000,n:7},hu:{p:120000,n:27,approx:true},bw:{p:151300,r:"na"},as:{p:67500,n:3},gogoB:{p:83000,n:16,approx:true}}},
+  "2/16": {dow:"화",t:"wkdy", comp:{gh:{unlisted:true},gd:{p:80000,n:8},hu:{p:120000,n:22,approx:true},bw:{p:151300,r:"na"},as:{p:67500,n:3},gogoB:{p:83000,n:18,approx:true}}},
+  "2/17": {dow:"수",t:"wkdy", comp:{gh:{unlisted:true},gd:{p:80000,n:8},hu:{p:120000,n:26,approx:true},bw:{p:140250,r:"na"},as:{p:67500,n:2},gogoB:{p:83000,n:18,approx:true}}},
+  "2/18": {dow:"목",t:"wkdy", comp:{gh:{unlisted:true},gd:{p:80000,n:8},hu:{p:120000,n:27,approx:true},bw:{p:140250,r:"na"},as:{p:67500,n:3},gogoB:{p:83000,n:17,approx:true}}},
+  "2/19": {dow:"금",t:"wknd", comp:{gh:{unlisted:true},gd:{p:120000,n:8},hu:{p:140000,n:28,approx:true},bw:{p:226100,r:"na"},as:{p:119000,n:3},gogoB:{p:126000,n:12}}},
+  "2/20": {dow:"토",t:"wknd", comp:{gh:{unlisted:true},gd:{p:160001,n:8},hu:{p:180000,n:17},bw:{p:237150,r:"na"},as:{p:119000,n:2},gogoB:{p:126000,n:11}}},
+  "2/21": {dow:"일",t:"wknd", comp:{gh:{unlisted:true},gd:{p:80000,n:8},hu:{p:120000,n:26,approx:true},bw:{p:204850,r:"na"},as:{p:67500,n:2},gogoB:{p:83000,n:17,approx:true}}},
+  "2/22": {dow:"월",t:"wkdy", comp:{gh:{unlisted:true},gd:{p:80000,n:8},hu:{p:120000,n:25,approx:true},bw:{p:140250,r:"na"},as:{p:67500,n:3},gogoB:{p:88000,n:15}}},
+  "2/23": {dow:"화",t:"wkdy", comp:{gh:{unlisted:true},gd:{p:80000,n:8},hu:{p:120000,n:26,approx:true},bw:{p:140250,r:"na"},as:{p:null,r:"so"},gogoB:{p:83000,n:14}}},
+  "2/24": {dow:"수",t:"wkdy", comp:{gh:{unlisted:true},gd:{p:80000,n:8},hu:{p:120000,n:26,approx:true},bw:{p:140250,r:"na"},as:{p:67500,n:3},gogoB:{p:83000,n:17}}},
+  "2/25": {dow:"목",t:"wkdy", comp:{gh:{unlisted:true},gd:{p:80000,n:7},hu:{p:120000,n:28,approx:true},bw:{p:140250,r:"na"},as:{p:67500,n:3},gogoB:{p:88000,n:16}}},
+  "2/26": {dow:"금",t:"wknd", comp:{gh:{unlisted:true},gd:{p:120000,n:8},hu:{p:140000,n:27,approx:true},bw:{p:215050,r:"na"},as:{p:119000,n:3},gogoB:{p:126000,n:16}}},
+  "2/27": {dow:"토",t:"wknd", comp:{gh:{unlisted:true},gd:{p:160001,n:8},hu:{p:140000,n:22,approx:true},bw:{p:226100,r:"na"},as:{p:119000,n:2},gogoB:{p:126000,n:15}}},
+  "2/28": {dow:"일",t:"wknd", comp:{gh:{unlisted:true},gd:{p:80000,n:8},hu:{p:120000,n:25,approx:true},bw:{p:215050,r:"na"},as:{p:null,r:"so"},gogoB:{p:83000,n:18,approx:true}}},
+  "3/6": {dow:"토",t:"wknd", comp:{gh:{unlisted:true},gd:{p:120000,n:8},hu:{p:160000,n:27,approx:true},bw:{p:237150,r:"na"},as:{p:119000,n:2},gogoB:{p:126000,n:12}}},
+  "3/7": {dow:"일",t:"wknd", comp:{gh:{unlisted:true},gd:{p:80000,n:8},hu:{p:120000,n:25,approx:true},bw:{p:183600,r:"na"},as:{p:null,r:"so"},gogoB:{p:83000,n:14}}},
+  "3/13": {dow:"토",t:"wknd", comp:{gh:{unlisted:true},gd:{p:120000,n:8},hu:{p:160000,n:21,approx:true},bw:{p:226100,r:"na"},as:{p:null,r:"so"},gogoB:{p:131000,n:10}}},
+  "3/14": {dow:"일",t:"wknd", comp:{gh:{unlisted:true},gd:{p:80000,n:8},hu:{p:120000,n:27,approx:true},bw:{p:193800,r:"na"},as:{p:67500,n:3},gogoB:{p:83000,n:15}}},
+  "3/19": {dow:"금",t:"wknd", comp:{gh:{unlisted:true},gd:{p:120000,n:8},hu:{p:160000,n:26,approx:true},bw:{p:204850,r:"na"},as:{p:119000,n:3},gogoB:{p:126000,n:14}}},
+  "3/20": {dow:"토",t:"wknd", comp:{gh:{unlisted:true},gd:{p:120000,n:8},hu:{p:180000,n:14},bw:{p:226100,r:"na"},as:{p:119000,n:3},gogoB:{p:118000,n:15}}},
+  "3/21": {dow:"일",t:"wknd", comp:{gh:{unlisted:true},gd:{p:80000,n:8},hu:{p:120000,n:22},bw:{p:193800,r:"na"},as:{p:67500,n:1},gogoB:{p:88000,n:17,approx:true}}}
 };
 
 /* AGODA_COMP: 아고다 2곳(고고하우스·인천공항게스트하우스) 가격 스캔 결과. 키는 TRACK과 동일 "M/D".
@@ -864,40 +903,75 @@ const AGODA_COMP = {
   "12/26": {gogo:{p:null,r:"so"}, icngh:{p:null,r:"so"}},
   "12/27": {gogo:{p:79818}, icngh:{p:null,r:"so"}},
   "12/28": {gogo:{unlisted:true}, icngh:{p:null,r:"so"}},
-  "12/29": {gogo:{unlisted:true}, icngh:{p:null,r:"so"}},
-  "12/30": {gogo:{unlisted:true}, icngh:{p:null,r:"so"}},
-  "12/31": {gogo:{p:72455}, icngh:{p:null,r:"so"}},
-  "1/1": {gogo:{unlisted:true}, icngh:{p:97103}},
-  "1/2": {gogo:{unlisted:true}, icngh:{p:111322}},
-  "1/3": {gogo:{unlisted:true}, icngh:{p:59260}},
-  "1/4": {gogo:{unlisted:true}, icngh:{p:55041}},
-  "1/5": {gogo:{unlisted:true}, icngh:{p:57996}},
-  "1/6": {gogo:{unlisted:true}, icngh:{p:55537}},
-  "1/7": {gogo:{unlisted:true}, icngh:{p:58610}},
-  "1/8": {gogo:{p:95182}, icngh:{p:null,r:"so"}},
+  "12/29": {gogo:{p:70473}, icngh:{p:59091}},
+  "12/30": {gogo:{p:73064}, icngh:{p:null,r:"so"}},
+  "12/31": {gogo:{p:73064}, icngh:{p:null,r:"so"}},
+  "1/1": {gogo:{p:116945}, icngh:{p:108182}},
+  "1/2": {gogo:{p:116945}, icngh:{p:null,r:"so"}},
+  "1/3": {gogo:{p:74309}, icngh:{p:57273}},
+  "1/4": {gogo:{p:74309}, icngh:{p:57273}},
+  "1/5": {gogo:{p:74309}, icngh:{p:57273}},
+  "1/6": {gogo:{p:74309}, icngh:{p:57273}},
+  "1/7": {gogo:{p:71264}, icngh:{p:57273}},
+  "1/8": {gogo:{p:125473}, icngh:{p:108182}},
   "1/9": {gogo:{p:null,r:"so"}, icngh:{p:null,r:"so"}},
-  "1/10": {gogo:{p:76000}, icngh:{p:null,r:"so"}},
-  "1/11": {gogo:{p:67757}, icngh:{p:59989}},
-  "1/12": {gogo:{unlisted:true}, icngh:{p:null,r:"so"}},
-  "1/13": {gogo:{unlisted:true}, icngh:{p:59812}},
-  "1/14": {gogo:{unlisted:true}, icngh:{p:55289}},
-  "1/15": {gogo:{unlisted:true}, icngh:{p:98007}},
-  "1/16": {gogo:{unlisted:true}, icngh:{p:109835}},
-  "1/17": {gogo:{unlisted:true}, icngh:{p:56824}},
-  "1/18": {gogo:{unlisted:true}, icngh:{p:55537}},
-  "1/19": {gogo:{unlisted:true}, icngh:{p:60022}},
-  "1/20": {gogo:{unlisted:true}, icngh:{p:55950}},
-  "1/21": {gogo:{unlisted:true}, icngh:{p:59260}},
-  "1/22": {gogo:{unlisted:true}, icngh:{p:null,r:"so"}},
-  "1/23": {gogo:{unlisted:true}, icngh:{p:null,r:"so"}},
-  "1/24": {gogo:{unlisted:true}, icngh:{p:null,r:"so"}},
-  "1/25": {gogo:{unlisted:true}, icngh:{p:62227}},
-  "1/26": {gogo:{unlisted:true}, icngh:{p:56198}},
-  "1/27": {gogo:{unlisted:true}, icngh:{p:60858}},
-  "1/28": {gogo:{unlisted:true}, icngh:{p:55372}},
-  "1/29": {gogo:{unlisted:true}, icngh:{p:96666}},
-  "1/30": {gogo:{unlisted:true}, icngh:{p:114298}},
-  "1/31": {gogo:{unlisted:true}, icngh:{p:59949}}
+  "1/10": {gogo:{p:132173}, icngh:{p:57273}},
+  "1/11": {gogo:{p:74309}, icngh:{p:57273}},
+  "1/12": {gogo:{p:74309}, icngh:{p:57273}},
+  "1/13": {gogo:{p:74309}, icngh:{p:57273}},
+  "1/14": {gogo:{p:74309}, icngh:{p:null,r:"so"}},
+  "1/15": {gogo:{p:112682}, icngh:{p:108182}},
+  "1/16": {gogo:{p:116945}, icngh:{p:108182}},
+  "1/17": {gogo:{p:74309}, icngh:{p:58909}},
+  "1/18": {gogo:{p:74309}, icngh:{p:58909}},
+  "1/19": {gogo:{p:71264}, icngh:{p:58909}},
+  "1/20": {gogo:{p:71264}, icngh:{p:58909}},
+  "1/21": {gogo:{p:74309}, icngh:{p:null,r:"so"}},
+  "1/22": {gogo:{p:null,r:"so"}, icngh:{p:null,r:"so"}},
+  "1/23": {gogo:{p:null,r:"so"}, icngh:{p:null,r:"so"}},
+  "1/24": {gogo:{p:82836}, icngh:{p:null,r:"so"}},
+  "1/25": {gogo:{p:74309}, icngh:{p:58909}},
+  "1/26": {gogo:{p:74309}, icngh:{p:null,r:"so"}},
+  "1/27": {gogo:{p:74309}, icngh:{p:58909}},
+  "1/28": {gogo:{p:74309}, icngh:{p:null,r:"so"}},
+  "1/29": {gogo:{p:112682}, icngh:{p:108182}},
+  "1/30": {gogo:{p:null,r:"so"}, icngh:{p:108182}},
+  "1/31": {gogo:{p:74309}, icngh:{p:null,r:"so"}},
+  "2/1": {gogo:{p:74309}, icngh:{p:61364}},
+  "2/2": {gogo:{p:74309}, icngh:{p:61364}},
+  "2/3": {gogo:{p:74309}, icngh:{p:61364}},
+  "2/4": {gogo:{p:74309}, icngh:{p:61364}},
+  "2/5": {gogo:{p:112682}, icngh:{p:108182}},
+  "2/6": {gogo:{p:116945}, icngh:{p:108182}},
+  "2/7": {gogo:{p:93191}, icngh:{p:61364}},
+  "2/8": {gogo:{p:93191}, icngh:{p:61364}},
+  "2/9": {gogo:{p:93191}, icngh:{p:61364}},
+  "2/10": {gogo:{p:93191}, icngh:{p:61364}},
+  "2/11": {gogo:{p:93191}, icngh:{p:61364}},
+  "2/12": {gogo:{p:112682}, icngh:{p:null,r:"so"}},
+  "2/13": {gogo:{p:125473}, icngh:{p:null,r:"so"}},
+  "2/14": {gogo:{p:71264}, icngh:{p:61364}},
+  "2/15": {gogo:{p:71264}, icngh:{p:61364}},
+  "2/16": {gogo:{p:71264}, icngh:{p:61364}},
+  "2/17": {gogo:{p:71264}, icngh:{p:61364}},
+  "2/18": {gogo:{p:71264}, icngh:{p:61364}},
+  "2/19": {gogo:{p:116945}, icngh:{p:108182}},
+  "2/20": {gogo:{p:116945}, icngh:{p:108182}},
+  "2/21": {gogo:{p:71264}, icngh:{p:61364}},
+  "2/22": {gogo:{p:74309}, icngh:{p:61364}},
+  "2/23": {gogo:{p:71264}, icngh:{p:null,r:"so"}},
+  "2/24": {gogo:{p:71264}, icngh:{p:61364}},
+  "2/25": {gogo:{p:74309}, icngh:{p:61364}},
+  "2/26": {gogo:{p:116945}, icngh:{p:108182}},
+  "2/27": {gogo:{p:116945}, icngh:{p:108182}},
+  "2/28": {gogo:{p:71264}, icngh:{p:null,r:"so"}},
+  "3/6": {gogo:{p:116945}, icngh:{p:108182}},
+  "3/7": {gogo:{p:71264}, icngh:{p:null,r:"so"}},
+  "3/13": {gogo:{p:116945}, icngh:{p:null,r:"so"}},
+  "3/14": {gogo:{p:71264}, icngh:{p:61364}},
+  "3/19": {gogo:{p:116945}, icngh:{p:108182}},
+  "3/20": {gogo:{p:112682}, icngh:{p:108182}},
+  "3/21": {gogo:{p:74309}, icngh:{p:61364}}
 };
 
 /* AGODA_AVAIL: 아고다 3곳 잔여 자유입력값 저장소. 키="hotelKey_M/D"(예: "gogo_9/13") → 사용자가 입력한 임의 문자열.
@@ -1077,8 +1151,10 @@ function ourUrl(d){   // 우리 숙소 부킹닷컴 링크(날짜별 checkin/che
 /* 경쟁사 가격 셀 — 가격만 표시. 만실=완전매진, 데이터 없으면 "-"(만실·"-"도 해당 날짜 부킹 페이지로 링크). 잔여는 bookAvailCell()이 별도 표시(게하·굿데이·휴·에어포트스테이, 베웨 제외). */
 function compCellSimple(c,key,d){
   const url = bkUrl(key,d);
-  if(!c || c.p==null){
-    const lab = (c && c.r==="so") ? '<span class="so">만실</span>' : '<span class="gap-na">-</span>';
+  if(!c) return '';   // 미스캔(조회 안 함) — 빈칸
+  if(c.unlisted) return unlCell(key);   // 그 스캔 시점에 조회불가 — "-"
+  if(c.p==null){
+    const lab = (c.r==="so" || c.n===0) ? '<span class="so">만실</span>' : '<span class="unk">미확인</span>';
     return url ? '<a href="'+url+'" target="_blank" rel="noopener">'+lab+'</a>' : lab;
   }
   const tt = c.max!=null ? ' title="한 번에 최대 '+c.max+'실 예약 가능(익스피디아)"' : '';
@@ -1091,9 +1167,11 @@ function agodaUrl(key,d){
   return base+'?adults=2&rooms=1&checkIn='+ci+'&los=1&currencyCode=KRW';
 }
 function agodaPriceCell(c,key,d){
-  if(c && c.r==="so") return '<span class="so">만실</span>';
+  if(!c) return '';   // 미스캔 — 빈칸
+  if(c.unlisted) return unlCell(key);
+  if(c.r==="so" || c.so===true) return '<span class="so">만실</span>';
   const url = agodaUrl(key,d);
-  const label = (c && c.p!=null) ? fmt(c.p) : '-';
+  const label = c.p!=null ? fmt(c.p) : '<span class="unk">미확인</span>';
   return url ? '<a href="'+url+'" target="_blank" rel="noopener" class="ag-pricelink">'+label+'</a>' : label;
 }
 /* 아고다·부킹 공용 잔여 클릭수정 — "잔N" 텍스트 스타일. 클릭하면 입력모드로 바뀌어 숫자·"만실"·"5+" 등 뭐든
@@ -1214,16 +1292,16 @@ function pmView(md){   // {comp, ag, our, key, changes[]} 또는 null
 }
 // 경쟁사 칸 — 조회불가 숙소(UNLISTED, 숙박일이 since 이후)는 가격·잔여 대신 회색 "조회불가 M/D~"
 // 복귀한 숙소(UNLISTED에서 빠짐)의 옛 {unlisted:true} 칸 = 복귀 후 아직 안 잰 날 → 데이터 없음("-")으로 본다
-function unlStale(c,k){ return (c && c.unlisted && !UNLISTED[k]) ? null : c; }
+function unlStale(c,k){ return c; }   // 2026-12-29: 옛 {unlisted:true} 칸도 "-"(그 스캔 시점 조회불가)로 그대로 둔다 — compCellSimple/agodaPriceCell이 처리
 function bkTd(c,k,md,iso,avail){
   if(UNLISTED[k] && iso>=UNLISTED[k].since) return '<td class="bkc">'+unlCell(k)+'</td>';
   const v=unlStale(c[k],k);
-  return '<td class="bkc">'+compCellSimple(v,k,md)+(avail?bookAvailCell(v,k,md):'')+'</td>';
+  return '<td class="bkc">'+compCellSimple(v,k,md)+(avail && !(v&&v.unlisted)?bookAvailCell(v,k,md):'')+'</td>';
 }
 function agTd(ag,k,md,iso){
   if(UNLISTED[k] && iso>=UNLISTED[k].since) return '<td class="agc">'+unlCell(k)+'</td>';
   const v=unlStale(ag[k],k);
-  return '<td class="agc">'+agodaPriceCell(v,k,md)+agodaAvailCell(v,k,md)+'</td>';
+  return '<td class="agc">'+agodaPriceCell(v,k,md)+(v&&v.unlisted?'':agodaAvailCell(v,k,md))+'</td>';
 }
 /* 월별 가격표 행 — 날짜|게하|굿데이|호텔휴|베웨|에어포트스테이|고고(부킹)|고고|인천공항게하|우리현재가|우리잔여|이벤트. TRACK에 데이터 없는 날도 "-"로 한 줄씩 렌더. */
 function buildMonthRow(md, iso){
@@ -2169,6 +2247,81 @@ function asofBadgeOrNA(d, warnAt, staleAt){ return d ? asofBadge(d, warnAt, stal
    값은 "그날 실제로 실측한 것"만 넣는다. 못 잰 칸은 null(추정 금지). n=잔여(만실=0), 아고다는 {p,so}.
    백필 출처: 시장 9/13=e9ebeed · 10/5=4721137 · 10/11=1966f5b / 우리 10/6=fdbe415 · 10/8=5f1b02a · 10/11=1966f5b. */
 const MKT_SNAPS = {
+  "2026-12-29": {   // 12/29 경쟁사 전수 조사(사용자 요청) · 12/29~2/28 전 날짜 + 3월 이벤트일 3/6·7·13·14·19·20·21 (69일), 1박·성인 2명, 비로그인.
+    //   부킹 4곳(고고(부킹)·휴·베웨·에어포트스테이): 숙소 페이지 객실유형별 드롭다운 최대치 합(=정밀 잔여, 한 유형이라도 10이면 approx) + 최저가. MCP 대조(1/5·1/16·2/10 가격·잔여 일치, 만실 1/9 고고·1/22 에어포트 MCP도 객실 없음).
+    //   에어포트스테이 복귀 12/29(부킹 정상 예약 — 11/9~ 예약불가였음). 게하(부킹) 여전히 검색결과 리다이렉트·MCP 객실 없음 → unlisted.
+    //   굿데이(익스) h15450662: 날짜별 총 요금 최저가 + 객실유형별 "N개 남았어요" 합(배지 없는 유형이 있으면 n:null). 한 번에 최대 객실(max)은 이번엔 미측정.
+    //   아고다 2곳: 시작가(세전 표시가) + 만실(시작가 없고 "마지막 남은 객실이 이미 예약"). 못 본 칸은 null(미확인).
+    "12/29": {gh:{unlisted:true}, gd:{p:80000,n:6}, as:{p:65000,n:1}, gogoB:{p:92650,n:10}, hu:{p:120000,n:16}, bw:{p:172550}, gogo:{p:70473,so:false}, icngh:{p:59091,so:false}},
+    "12/30": {gh:{unlisted:true}, gd:{p:80000,n:4}, as:{p:null,n:0}, gogoB:{p:97750,n:11}, hu:{p:120000,n:15}, bw:{p:172550}, gogo:{p:73064,so:false}, icngh:{p:null,so:true}},
+    "12/31": {gh:{unlisted:true}, gd:{p:80000,n:2}, as:{p:null,n:0}, gogoB:{p:97750,n:5}, hu:{p:180000,n:3}, bw:{p:231200}, gogo:{p:73064,so:false}, icngh:{p:null,so:true}},
+    "1/1": {gh:{unlisted:true}, gd:{p:120000,n:4}, as:{p:119000,n:1}, gogoB:{p:138000,n:2}, hu:{p:180000,n:3}, bw:{p:253300}, gogo:{p:116945,so:false}, icngh:{p:108182,so:false}},
+    "1/2": {gh:{unlisted:true}, gd:{p:120000,n:4}, as:{p:null,n:0}, gogoB:{p:null,n:0}, hu:{p:350000,n:3}, bw:{p:253300}, gogo:{p:116945,so:false}, icngh:{p:null,so:true}},
+    "1/3": {gh:{unlisted:true}, gd:{p:80000,n:4}, as:{p:63000,n:3}, gogoB:{p:74800,n:11}, hu:{p:120000,n:19,approx:true}, bw:{p:226100}, gogo:{p:74309,so:false}, icngh:{p:57273,so:false}},
+    "1/4": {gh:{unlisted:true}, gd:{p:80000,n:4}, as:{p:63000,n:2}, gogoB:{p:74800,n:13}, hu:{p:120000,n:18,approx:true}, bw:{p:161500}, gogo:{p:74309,so:false}, icngh:{p:57273,so:false}},
+    "1/5": {gh:{unlisted:true}, gd:{p:80000,n:4}, as:{p:63000,n:1}, gogoB:{p:74800,n:11}, hu:{p:120000,n:24,approx:true}, bw:{p:161500}, gogo:{p:74309,so:false}, icngh:{p:57273,so:false}},
+    "1/6": {gh:{unlisted:true}, gd:{p:70000,n:9}, as:{p:63000,n:2}, gogoB:{p:74800,n:16,approx:true}, hu:{p:120000,n:25,approx:true}, bw:{p:161500}, gogo:{p:74309,so:false}, icngh:{p:57273,so:false}},
+    "1/7": {gh:{unlisted:true}, gd:{p:120000,n:3}, as:{p:63000,n:4}, gogoB:{p:70550,n:15}, hu:{p:120000,n:23,approx:true}, bw:{p:172550}, gogo:{p:71264,so:false}, icngh:{p:57273,so:false}},
+    "1/8": {gh:{unlisted:true}, gd:{p:120000,n:2}, as:{p:119000,n:2}, gogoB:{p:174000,n:3}, hu:{p:180000,n:6}, bw:{p:243100}, gogo:{p:125473,so:false}, icngh:{p:108182,so:false}},
+    "1/9": {gh:{unlisted:true}, gd:{p:180000,n:1}, as:{p:140000,n:1}, gogoB:{p:null,n:0}, hu:{p:350000,n:1}, bw:{p:258400}, gogo:{p:null,so:true}, icngh:{p:null,so:true}},
+    "1/10": {gh:{unlisted:true}, gd:{p:120000,n:2}, as:{p:63000,n:3}, gogoB:{p:null,n:0}, hu:{p:180000,n:2}, bw:{p:221000}, gogo:{p:132173,so:false}, icngh:{p:57273,so:false}},
+    "1/11": {gh:{unlisted:true}, gd:{p:120000,n:3}, as:{p:63000,n:2}, gogoB:{p:88000,n:12}, hu:{p:120000,n:18,approx:true}, bw:{p:161500}, gogo:{p:74309,so:false}, icngh:{p:57273,so:false}},
+    "1/12": {gh:{unlisted:true}, gd:{p:140000,n:1}, as:{p:63000,n:1}, gogoB:{p:88000,n:9}, hu:{p:120000,n:18,approx:true}, bw:{p:161500}, gogo:{p:74309,so:false}, icngh:{p:57273,so:false}},
+    "1/13": {gh:{unlisted:true}, gd:{p:70000,n:8}, as:{p:63000,n:2}, gogoB:{p:88000,n:15,approx:true}, hu:{p:140000,n:15}, bw:{p:161500}, gogo:{p:74309,so:false}, icngh:{p:57273,so:false}},
+    "1/14": {gh:{unlisted:true}, gd:{p:70000,n:4}, as:{p:99000,n:1}, gogoB:{p:88000,n:8}, hu:{p:160000,n:7}, bw:{p:172550}, gogo:{p:74309,so:false}, icngh:{p:null,so:true}},
+    "1/15": {gh:{unlisted:true}, gd:{p:100000,n:8}, as:{p:119000,n:3}, gogoB:{p:128000,n:6}, hu:{p:160000,n:13}, bw:{p:215050}, gogo:{p:112682,so:false}, icngh:{p:108182,so:false}},
+    "1/16": {gh:{unlisted:true}, gd:{p:100000,n:8}, as:{p:119000,n:2}, gogoB:{p:133000,n:5}, hu:{p:160000,n:15,approx:true}, bw:{p:243100}, gogo:{p:116945,so:false}, icngh:{p:108182,so:false}},
+    "1/17": {gh:{unlisted:true}, gd:{p:100000,n:4}, as:{p:64800,n:3}, gogoB:{p:88000,n:11}, hu:{p:120000,n:17}, bw:{p:215050}, gogo:{p:74309,so:false}, icngh:{p:58909,so:false}},
+    "1/18": {gh:{unlisted:true}, gd:{p:80000,n:8}, as:{p:64800,n:2}, gogoB:{p:88000,n:13}, hu:{p:120000,n:23,approx:true}, bw:{p:151300}, gogo:{p:74309,so:false}, icngh:{p:58909,so:false}},
+    "1/19": {gh:{unlisted:true}, gd:{p:80000,n:8}, as:{p:64800,n:3}, gogoB:{p:83000,n:17,approx:true}, hu:{p:120000,n:25,approx:true}, bw:{p:151300}, gogo:{p:71264,so:false}, icngh:{p:58909,so:false}},
+    "1/20": {gh:{unlisted:true}, gd:{p:100000,n:8}, as:{p:64800,n:3}, gogoB:{p:83000,n:15}, hu:{p:120000,n:27,approx:true}, bw:{p:151300}, gogo:{p:71264,so:false}, icngh:{p:58909,so:false}},
+    "1/21": {gh:{unlisted:true}, gd:{p:160001,n:5}, as:{p:null,n:0}, gogoB:{p:129000,n:5}, hu:{p:140000,n:26,approx:true}, bw:{p:272000}, gogo:{p:74309,so:false}, icngh:{p:null,so:true}},
+    "1/22": {gh:{unlisted:true}, gd:{p:160001,n:4}, as:{p:null,n:0}, gogoB:{p:null,n:0}, hu:{p:200000,n:5}, bw:{p:304000}, gogo:{p:null,so:true}, icngh:{p:null,so:true}},
+    "1/23": {gh:{unlisted:true}, gd:{p:200000,n:2}, as:{p:null,n:0}, gogoB:{p:null,n:0}, hu:{p:350000,n:4}, bw:{p:304000}, gogo:{p:null,so:true}, icngh:{p:null,so:true}},
+    "1/24": {gh:{unlisted:true}, gd:{p:140000,n:7}, as:{p:null,n:0}, gogoB:{p:121000,n:2}, hu:{p:180000,n:12}, bw:{p:279000}, gogo:{p:82836,so:false}, icngh:{p:null,so:true}},
+    "1/25": {gh:{unlisted:true}, gd:{p:80000,n:8}, as:{p:64800,n:2}, gogoB:{p:88000,n:16,approx:true}, hu:{p:120000,n:28,approx:true}, bw:{p:161500}, gogo:{p:74309,so:false}, icngh:{p:58909,so:false}},
+    "1/26": {gh:{unlisted:true}, gd:{p:80000,n:8}, as:{p:null,n:0}, gogoB:{p:88000,n:13}, hu:{p:120000,n:25,approx:true}, bw:{p:161500}, gogo:{p:74309,so:false}, icngh:{p:null,so:true}},
+    "1/27": {gh:{unlisted:true}, gd:{p:80000,n:8}, as:{p:64800,n:2}, gogoB:{p:88000,n:14}, hu:{p:120000,n:27,approx:true}, bw:{p:161500}, gogo:{p:74309,so:false}, icngh:{p:58909,so:false}},
+    "1/28": {gh:{unlisted:true}, gd:{p:80000,n:8}, as:{p:null,n:0}, gogoB:{p:88000,n:10}, hu:{p:120000,n:27,approx:true}, bw:{p:161500}, gogo:{p:74309,so:false}, icngh:{p:null,so:true}},
+    "1/29": {gh:{unlisted:true}, gd:{p:120000,n:8}, as:{p:119000,n:2}, gogoB:{p:129000,n:8}, hu:{p:160000,n:24,approx:true}, bw:{p:237150}, gogo:{p:112682,so:false}, icngh:{p:108182,so:false}},
+    "1/30": {gh:{unlisted:true}, gd:{p:120000,n:8}, as:{p:119000,n:1}, gogoB:{p:null,n:0}, hu:{p:180000,n:18}, bw:{p:247350}, gogo:{p:null,so:true}, icngh:{p:108182,so:false}},
+    "1/31": {gh:{unlisted:true}, gd:{p:80000,n:7}, as:{p:null,n:0}, gogoB:{p:100000,n:8}, hu:{p:120000,n:22,approx:true}, bw:{p:183600}, gogo:{p:74309,so:false}, icngh:{p:null,so:true}},
+    "2/1": {gh:{unlisted:true}, gd:{p:80000,n:8}, as:{p:67500,n:1}, gogoB:{p:88000,n:16,approx:true}, hu:{p:120000,n:28,approx:true}, bw:{p:151300}, gogo:{p:74309,so:false}, icngh:{p:61364,so:false}},
+    "2/2": {gh:{unlisted:true}, gd:{p:80000,n:8}, as:{p:67500,n:2}, gogoB:{p:88000,n:9}, hu:{p:120000,n:25,approx:true}, bw:{p:151300}, gogo:{p:74309,so:false}, icngh:{p:61364,so:false}},
+    "2/3": {gh:{unlisted:true}, gd:{p:80000,n:8}, as:{p:67500,n:3}, gogoB:{p:88000,n:14}, hu:{p:120000,n:27,approx:true}, bw:{p:172550}, gogo:{p:74309,so:false}, icngh:{p:61364,so:false}},
+    "2/4": {gh:{unlisted:true}, gd:{p:140000,n:8}, as:{p:67500,n:2}, gogoB:{p:88000,n:15,approx:true}, hu:{p:140000,n:24,approx:true}, bw:{p:193800}, gogo:{p:74309,so:false}, icngh:{p:61364,so:false}},
+    "2/5": {gh:{unlisted:true}, gd:{p:160001,n:8}, as:{p:119000,n:1}, gogoB:{p:118000,n:14}, hu:{p:180000,n:19,approx:true}, bw:{p:231200}, gogo:{p:112682,so:false}, icngh:{p:108182,so:false}},
+    "2/6": {gh:{unlisted:true}, gd:{p:160001,n:8}, as:{p:119000,n:1}, gogoB:{p:126000,n:9}, hu:{p:180000,n:23,approx:true}, bw:{p:243100}, gogo:{p:116945,so:false}, icngh:{p:108182,so:false}},
+    "2/7": {gh:{unlisted:true}, gd:{p:120000,n:8}, as:{p:67500,n:2}, gogoB:{p:118000,n:17,approx:true}, hu:{p:140000,n:24,approx:true}, bw:{p:231200}, gogo:{p:93191,so:false}, icngh:{p:61364,so:false}},
+    "2/8": {gh:{unlisted:true}, gd:{p:120000,n:8}, as:{p:67500,n:1}, gogoB:{p:118000,n:17,approx:true}, hu:{p:140000,n:28,approx:true}, bw:{p:231200}, gogo:{p:93191,so:false}, icngh:{p:61364,so:false}},
+    "2/9": {gh:{unlisted:true}, gd:{p:120000,n:8}, as:{p:67500,n:3}, gogoB:{p:118000,n:17,approx:true}, hu:{p:120000,n:28,approx:true}, bw:{p:183600}, gogo:{p:93191,so:false}, icngh:{p:61364,so:false}},
+    "2/10": {gh:{unlisted:true}, gd:{p:80000,n:8}, as:{p:67500,n:3}, gogoB:{p:118000,n:18,approx:true}, hu:{p:120000,n:27,approx:true}, bw:{p:145350}, gogo:{p:93191,so:false}, icngh:{p:61364,so:false}},
+    "2/11": {gh:{unlisted:true}, gd:{p:80000,n:8}, as:{p:67500,n:1}, gogoB:{p:118000,n:17,approx:true}, hu:{p:120000,n:23,approx:true}, bw:{p:145350}, gogo:{p:93191,so:false}, icngh:{p:61364,so:false}},
+    "2/12": {gh:{unlisted:true}, gd:{p:120000,n:7}, as:{p:null,n:0}, gogoB:{p:118000,n:13}, hu:{p:180000,n:24,approx:true}, bw:{p:226100}, gogo:{p:112682,so:false}, icngh:{p:null,so:true}},
+    "2/13": {gh:{unlisted:true}, gd:{p:160001,n:8}, as:{p:null,n:0}, gogoB:{p:141000,n:3}, hu:{p:180000,n:13}, bw:{p:237150}, gogo:{p:125473,so:false}, icngh:{p:null,so:true}},
+    "2/14": {gh:{unlisted:true}, gd:{p:80000,n:8}, as:{p:67500,n:2}, gogoB:{p:83000,n:18,approx:true}, hu:{p:120000,n:27,approx:true}, bw:{p:204850}, gogo:{p:71264,so:false}, icngh:{p:61364,so:false}},
+    "2/15": {gh:{unlisted:true}, gd:{p:80000,n:7}, as:{p:67500,n:3}, gogoB:{p:83000,n:16,approx:true}, hu:{p:120000,n:27,approx:true}, bw:{p:151300}, gogo:{p:71264,so:false}, icngh:{p:61364,so:false}},
+    "2/16": {gh:{unlisted:true}, gd:{p:80000,n:8}, as:{p:67500,n:3}, gogoB:{p:83000,n:18,approx:true}, hu:{p:120000,n:22,approx:true}, bw:{p:151300}, gogo:{p:71264,so:false}, icngh:{p:61364,so:false}},
+    "2/17": {gh:{unlisted:true}, gd:{p:80000,n:8}, as:{p:67500,n:2}, gogoB:{p:83000,n:18,approx:true}, hu:{p:120000,n:26,approx:true}, bw:{p:140250}, gogo:{p:71264,so:false}, icngh:{p:61364,so:false}},
+    "2/18": {gh:{unlisted:true}, gd:{p:80000,n:8}, as:{p:67500,n:3}, gogoB:{p:83000,n:17,approx:true}, hu:{p:120000,n:27,approx:true}, bw:{p:140250}, gogo:{p:71264,so:false}, icngh:{p:61364,so:false}},
+    "2/19": {gh:{unlisted:true}, gd:{p:120000,n:8}, as:{p:119000,n:3}, gogoB:{p:126000,n:12}, hu:{p:140000,n:28,approx:true}, bw:{p:226100}, gogo:{p:116945,so:false}, icngh:{p:108182,so:false}},
+    "2/20": {gh:{unlisted:true}, gd:{p:160001,n:8}, as:{p:119000,n:2}, gogoB:{p:126000,n:11}, hu:{p:180000,n:17}, bw:{p:237150}, gogo:{p:116945,so:false}, icngh:{p:108182,so:false}},
+    "2/21": {gh:{unlisted:true}, gd:{p:80000,n:8}, as:{p:67500,n:2}, gogoB:{p:83000,n:17,approx:true}, hu:{p:120000,n:26,approx:true}, bw:{p:204850}, gogo:{p:71264,so:false}, icngh:{p:61364,so:false}},
+    "2/22": {gh:{unlisted:true}, gd:{p:80000,n:8}, as:{p:67500,n:3}, gogoB:{p:88000,n:15}, hu:{p:120000,n:25,approx:true}, bw:{p:140250}, gogo:{p:74309,so:false}, icngh:{p:61364,so:false}},
+    "2/23": {gh:{unlisted:true}, gd:{p:80000,n:8}, as:{p:null,n:0}, gogoB:{p:83000,n:14}, hu:{p:120000,n:26,approx:true}, bw:{p:140250}, gogo:{p:71264,so:false}, icngh:{p:null,so:true}},
+    "2/24": {gh:{unlisted:true}, gd:{p:80000,n:8}, as:{p:67500,n:3}, gogoB:{p:83000,n:17}, hu:{p:120000,n:26,approx:true}, bw:{p:140250}, gogo:{p:71264,so:false}, icngh:{p:61364,so:false}},
+    "2/25": {gh:{unlisted:true}, gd:{p:80000,n:7}, as:{p:67500,n:3}, gogoB:{p:88000,n:16}, hu:{p:120000,n:28,approx:true}, bw:{p:140250}, gogo:{p:74309,so:false}, icngh:{p:61364,so:false}},
+    "2/26": {gh:{unlisted:true}, gd:{p:120000,n:8}, as:{p:119000,n:3}, gogoB:{p:126000,n:16}, hu:{p:140000,n:27,approx:true}, bw:{p:215050}, gogo:{p:116945,so:false}, icngh:{p:108182,so:false}},
+    "2/27": {gh:{unlisted:true}, gd:{p:160001,n:8}, as:{p:119000,n:2}, gogoB:{p:126000,n:15}, hu:{p:140000,n:22,approx:true}, bw:{p:226100}, gogo:{p:116945,so:false}, icngh:{p:108182,so:false}},
+    "2/28": {gh:{unlisted:true}, gd:{p:80000,n:8}, as:{p:null,n:0}, gogoB:{p:83000,n:18,approx:true}, hu:{p:120000,n:25,approx:true}, bw:{p:215050}, gogo:{p:71264,so:false}, icngh:{p:null,so:true}},
+    "3/6": {gh:{unlisted:true}, gd:{p:120000,n:8}, as:{p:119000,n:2}, gogoB:{p:126000,n:12}, hu:{p:160000,n:27,approx:true}, bw:{p:237150}, gogo:{p:116945,so:false}, icngh:{p:108182,so:false}},
+    "3/7": {gh:{unlisted:true}, gd:{p:80000,n:8}, as:{p:null,n:0}, gogoB:{p:83000,n:14}, hu:{p:120000,n:25,approx:true}, bw:{p:183600}, gogo:{p:71264,so:false}, icngh:{p:null,so:true}},
+    "3/13": {gh:{unlisted:true}, gd:{p:120000,n:8}, as:{p:null,n:0}, gogoB:{p:131000,n:10}, hu:{p:160000,n:21,approx:true}, bw:{p:226100}, gogo:{p:116945,so:false}, icngh:{p:null,so:true}},
+    "3/14": {gh:{unlisted:true}, gd:{p:80000,n:8}, as:{p:67500,n:3}, gogoB:{p:83000,n:15}, hu:{p:120000,n:27,approx:true}, bw:{p:193800}, gogo:{p:71264,so:false}, icngh:{p:61364,so:false}},
+    "3/19": {gh:{unlisted:true}, gd:{p:120000,n:8}, as:{p:119000,n:3}, gogoB:{p:126000,n:14}, hu:{p:160000,n:26,approx:true}, bw:{p:204850}, gogo:{p:116945,so:false}, icngh:{p:108182,so:false}},
+    "3/20": {gh:{unlisted:true}, gd:{p:120000,n:8}, as:{p:119000,n:3}, gogoB:{p:118000,n:15}, hu:{p:180000,n:14}, bw:{p:226100}, gogo:{p:112682,so:false}, icngh:{p:108182,so:false}},
+    "3/21": {gh:{unlisted:true}, gd:{p:80000,n:8}, as:{p:67500,n:1}, gogoB:{p:88000,n:17,approx:true}, hu:{p:120000,n:22}, bw:{p:193800}, gogo:{p:74309,so:false}, icngh:{p:61364,so:false}}
+  },
   "2026-09-13": {   // e9ebeed · 49일
     "9/13": {gh:{p:null,n:0}, gd:{p:140000,n:0}, as:null, hu:{p:null,n:0}, bw:{p:317195}, gogo:{p:null,so:true}, icngh:{p:null,so:true}},
     "9/14": {gh:{p:77760,n:3}, gd:{p:100000,n:3}, as:null, hu:{p:120000,n:10}, bw:{p:150535}, gogo:{p:56045,so:false}, icngh:{p:null,so:true}},
@@ -4645,7 +4798,7 @@ function dayTotalCell(j){
   const t=j.dt; let h;
   if(t.mkt){
     h='<span class="'+(t.soldLow>=DEC_CFG.mktHot?'dc-hot':'')+'" title="'+snapTag(t.from)+' → '+snapTag(t.to)+' · 숙박일 잔여 감소(박 기준) · 합=4곳, 신호용 시장 팔림(휴 제외) '+t.soldLow+'">'
-      +SALE_KEYS.map(function(k){ if(t.unl[k]) return '<span class="unl" title="'+unlTitle(k)+'">'+DEC_NAMES[k]+' 조회불가</span>'; return moveHtml(t.per[k], DEC_NAMES[k])+(t.price[k]?'<span class="'+(t.price[k]>0?'dc-pup':'dc-pdn')+'">'+(t.price[k]>0?'▲':'▼')+'</span>':''); }).join(' ')
+      +SALE_KEYS.map(function(k){ if(t.unl[k]) return '<span class="dc-na">'+DEC_NAMES[k]+' -</span>'; return moveHtml(t.per[k], DEC_NAMES[k])+(t.price[k]?'<span class="'+(t.price[k]>0?'dc-pup':'dc-pdn')+'">'+(t.price[k]>0?'▲':'▼')+'</span>':''); }).join(' ')
       +(t.known?' <span class="dc-sum">합 '+t.sold+'</span>':'')+gapTag(t.gap,1)+(t.partial.length?' <span class="dc-na" title="'+t.partial.map(function(k){return DEC_NAMES[k];}).join('·')+'는 어제 잔여 미확인(휴는 정밀 잔여 시작 전) → 오늘 아침부터">*</span>':'')+'</span>';
   } else h='<span class="dc-na">비교할 스캔 없음</span>';
   if(j.closed) h+=' · <span class="dc-na">우리 '+j.note+'</span>';
@@ -4657,7 +4810,7 @@ function huTxt(m){ const c=m.s.hu; if(!c) return '<span class="dc-na">·</span>'
 function mktCell(m){
   if(!m) return '<span class="dc-na">스캔 없음</span>';
   const ag=m.agSO.map(function(n){ return '<span class="dc-ag" title="아고다 '+n+' 만실">●</span>'; }).join('');
-  const px=function(k){ return unlIn(m.s,k,m.k) ? '<span class="unl" title="'+unlTitle(k)+'">'+unlTag(k)+'</span>' : pp(m.s[k]); };
+  const px=function(k){ return unlIn(m.s,k,m.k) ? unlCell(k) : pp(m.s[k]); };
   const only=m.gone.length ? m.act.map(function(k){return DEC_NAMES[k];}).join('·')+'만' : '';
   return '<span class="dc-mp">게하 '+px('gh')+' · 굿데이 '+px('gd')+(keyOn('gogoB',m.k)?' · 고고(부킹) '+px('gogoB'):'')+'</span><br>'
     +'<span title="게하+굿데이+에어포트+고고(부킹) 정확값 합'+(m.gone.length?' — 조회불가(합에서 제외, 시장에서 빠진 공급): '+m.gone.map(function(k){return DEC_NAMES[k];}).join('·'):'')+(m.partial?' — 미확인: '+m.miss.map(function(k){return DEC_NAMES[k];}).join('·'):'')+'">저가 잔여 <b>'+(m.low==null?'미확인':m.low)+'</b>'+(only?' <span class="dc-na">'+only+'</span>':'')+(m.partial?' <span class="dc-na">일부</span>':'')+'</span>'
@@ -4785,7 +4938,7 @@ function renderDecHead(){
   function pxOf(k){ const up=[], dn=[]; scanDays.forEach(function(md){ const v=DT[md].price[k]; if(v>0) up.push(md); else if(v<0) dn.push(md); }); return pxTxt(up,dn); }
   const curKey = PM_MKT ? SNAP_DAY : MKT_CUR;
   function rowFor(k){
-    if(UNLISTED[k] && curKey>=UNLISTED[k].since) return '<tr><th>'+DEC_NAMES[k]+'</th><td colspan="4"><span class="unl" title="'+unlTitle(k)+'">'+unlTag(k)+'</span> <span class="dc-na">'+UNLISTED[k].plat+' '+UNLISTED[k].how+' — 팔림·잔여·가격 계산 제외</span></td></tr>';
+    if(UNLISTED[k] && curKey>=UNLISTED[k].since) return '<tr><th title="'+unlTitle(k)+'">'+DEC_NAMES[k]+'</th><td colspan="4">'+unlCell(k)+' <span class="dc-na">팔림·잔여·가격 계산 제외</span></td></tr>';
     let ds=0, df=0, dk=0, so=0, rem=0, pa=0;
     scanDays.forEach(function(md){ const t=DT[md], d=t.per[k]; if(d!=null){ dk++; if(t.partial.indexOf(k)>=0) pa++; if(d<0) ds+=-d; else df+=d; } const n=exactAt(curRow(md),k,curKey); if(n===0) so++; else if(n!=null) rem+=n; });
     return '<tr><th>'+DEC_NAMES[k]+(k==='hu'?' <span class="dc-na" title="가격대가 달라 시장 저가 잔여·신호 합에는 넣지 않음">별도</span>':'')+'</th><td>'+(dk?'<b>'+ds+'</b>'+(df?' <span class="dc-free">풀림 +'+df+'</span>':'')+' <span class="dc-na">('+dk+'/'+scanDays.length+'일 비교'+(pa?', '+pa+'일은 오늘 아침부터':'')+')</span>':'<span class="dc-na">· 비교 불가('+(k==='hu' && (!from || from.k<HU_EXACT_FROM) && !pa ?'정밀 잔여 2회째부터':(KEY_FROM[k] && (!from || from.k<KEY_FROM[k]) ? mdShort(KEY_FROM[k])+' 추적 시작 — 다음 스캔부터':'잔여 미확인'))+')</span>')+'</td><td>'+so+'일</td><td>'+rem+'실</td><td>'+pxOf(k)+'</td></tr>';
@@ -4795,7 +4948,7 @@ function renderDecHead(){
     return '<tr><th>'+label+'</th><td class="dc-na">잔여 미기록(가격만)</td><td>'+so+'일</td><td class="dc-na">-</td><td>'+pxOf(k)+'</td></tr>';
   }
   function agRow(k,label){
-    if(UNLISTED[k] && curKey>=UNLISTED[k].since) return '<tr><th>'+label+' <span class="dc-na">아고다</span></th><td colspan="4"><span class="unl" title="'+unlTitle(k)+'">'+unlTag(k)+'</span> <span class="dc-na">'+UNLISTED[k].how+' — 만실 집계 제외</span></td></tr>';
+    if(UNLISTED[k] && curKey>=UNLISTED[k].since) return '<tr><th title="'+unlTitle(k)+'">'+label+' <span class="dc-na">아고다</span></th><td colspan="4">'+unlCell(k)+' <span class="dc-na">만실 집계 제외</span></td></tr>';
     const nw=[], ro=[]; let so=0;
     scanDays.forEach(function(md){ const t=DT[md], c=curRow(md); if(c&&c[k]&&c[k].so===true) so++; if(!t.mkt) return; let a=null; for(let i=0;i<t.cands.length;i++){ if(t.cands[i].s[k]){ a=t.cands[i].s[k]; break; } } const b=t.to.s[k]; if(!a||!b) return; if(a.so===false&&b.so===true) nw.push(md); if(a.so===true&&b.so===false) ro.push(md); });
     const f=(nw.length?'만실 '+nw.join(' '):'')+(nw.length&&ro.length?' · ':'')+(ro.length?'<span class="dc-free">해제 '+ro.join(' ')+'</span>':'')||'변화 없음';
@@ -4840,12 +4993,12 @@ MONTH_TABS.forEach(function(m){
   renderMonthTab(m, 'body-m'+m);
   document.getElementById('tab-m'+m).hidden = monthIsPast(m);
 });
-/* 월별 표 머리글 — 조회불가 숙소 이름 아래 작게 "조회불가 M/D~" */
+/* 월별 표 머리글 — 조회불가 숙소는 칸이 전부 "-"이고, 사라진 날짜·방식은 머리글 툴팁에만(2026-12-29). 점선 밑줄로 툴팁 있음 표시 */
 (function(){
-  const NAME_KEY={'고고(부킹)':'gogoB','굿데이':'gd','에어포트스테이':'as','고고하우스':'gogo','게하':'gh','호텔휴':'hu','베웨':'bw','인천공항게하':'icngh'};
+  const NAME_KEY={'고고(부킹)':'gogoB','굿데이(익스)':'gd','에어포트스테이':'as','고고하우스':'gogo','게하':'gh','호텔휴':'hu','베웨':'bw','인천공항게하':'icngh'};
   document.querySelectorAll('th.bkcol, th.agcol').forEach(function(th){
     const k=NAME_KEY[th.textContent.trim()];
-    if(k && UNLISTED[k]) th.insertAdjacentHTML('beforeend','<span class="unl-h" title="'+unlTitle(k)+'">'+unlTag(k)+'</span>');
+    if(k && UNLISTED[k]){ th.title=unlTitle(k)+' — 칸은 "-"로 표시'; th.classList.add('th-unl'); }
   });
 })();
 /* 탭 번호(①②③…)는 보이는 탭만 세어 다시 매긴다 — 지난 달 탭이 숨었을 때 번호가 비지 않도록. */
