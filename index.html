@@ -524,11 +524,11 @@ const ASOF_STOCK = "2027-01-03";   // 브라우저 잔여 실측(요청 시에�
 const ASOF_EVENT = "2027-01-03";   // 이벤트 캘린더(EVENTS/POKER_EVENTS/POKER_BANDS) 마지막 점검일
 const ASOF_AGODA = "2027-01-03";   // 아고다 2곳(고고·인천공항게하) 가격 스캔 마지막 갱신일
 const ASOF_AGODA_STOCK = "2027-01-03";   // 아고다 2곳(고고·인천공항게하) 잔여(2인 독립실 최저가 요금제 기준) 브라우저 실측 마지막 갱신일. 자유입력(AGODA_AVAIL)으로 언제든 덮어쓸 수 있음.
-const ASOF_OURS_FAR = "2026-12-10";   // 12·1월 우리 현황(부킹 캘린더 캡처) 마지막 갱신일 — ASOF_OURS(11월 매일)와 독립
+const ASOF_OURS_FAR = "2027-01-02";   // 12·1월 우리 현황(부킹 캘린더 캡처) 마지막 갱신일 — ASOF_OURS(11월 매일)와 독립
 const ASOF_FAR = "2027-01-03";     // 12·1월 경쟁사 주간 기준선(매주 월요일 아침 12/1~1/31 전수 스캔) 마지막 갱신일 — 위 6종과 독립
 // 매일 스캔 범위 끝 — 아침·저녁 경쟁사·우리 스캔·결정표는 이 날까지. 그 뒤는 ASOF_FAR 주간 기준선.
 //   2026-10-28 11/30으로 시작 → 2026-12-01 12/31로 연장(12월부터 매일 스캔이 12월 숙박일을 다루므로 — 11/30이면 12/1 결정표가 비어 버림).
-const SCAN_END = "2026-12-31";
+const SCAN_END = "2027-01-31";
 // 조회불가(2026-11-13) — 플랫폼에서 숙소 자체가 안 잡히는 기존 추적 대상(검색 없음·404·리다이렉트·전 날짜 예약불가).
 //   만실(n:0)·미확인(null)과 다른 세 번째 상태. since 이후 스냅샷·TRACK 칸은 {unlisted:true}. 다시 잡히면 여기서 지우고 "복귀 M/D" 기록.
 //   신규 숙소는 추가하지 않는다(사용자 결정 2026-11-13).
@@ -732,21 +732,21 @@ const TRACK = {
   "1/14": {dow:"목",t:"wkdy", comp:{gh:{unlisted:true},gd:{p:70000,n:4},hu:{p:160000,n:6},bw:{p:172550,r:"na"},as:{p:94500,n:1},gogoB:{p:88000,n:6}}, our:{ourN:13,cur:110000}},
   "1/15": {dow:"금",t:"wknd", comp:{gh:{unlisted:true},gd:{p:80000,n:8},hu:{p:160000,n:11},bw:{p:237150,r:"na"},as:{p:119000,n:4},gogoB:{p:128000,n:6}}, our:{ourN:12,cur:150000}},
   "1/16": {dow:"토",t:"wknd", comp:{gh:{unlisted:true},gd:{p:100000,n:8},hu:{p:160000,n:15,approx:true},bw:{p:253300,r:"na"},as:{p:119000,n:2},gogoB:{p:133000,n:3}}, our:{ourN:10,cur:250000}},
-  "1/17": {dow:"일",t:"wknd", comp:{gh:{unlisted:true},gd:{p:100000,n:3},hu:{p:140000,n:16},bw:{p:172550,r:"na"},as:{p:65700,n:3},gogoB:{p:88000,n:9}}, our:{ourN:13,cur:110000}},
-  "1/18": {dow:"월",t:"wkdy", comp:{gh:{unlisted:true},gd:{p:80000,n:7},hu:{p:120000,n:22,approx:true},bw:{p:151300,r:"na"},as:{p:65700,n:2},gogoB:{p:88000,n:12}}, our:{ourN:13,cur:110000}},
-  "1/19": {dow:"화",t:"wkdy", comp:{gh:{unlisted:true},gd:{p:80000,n:8},hu:{p:120000,n:24,approx:true},bw:{p:151300,r:"na"},as:{p:65700,n:3},gogoB:{p:83000,n:17,approx:true}}, our:{ourN:13,cur:110000}},
+  "1/17": {dow:"일",t:"wknd", comp:{gh:{unlisted:true},gd:{p:100000,n:3},hu:{p:140000,n:16},bw:{p:172550,r:"na"},as:{p:65700,n:3},gogoB:{p:88000,n:9}}, our:{ourN:9,cur:110000}},
+  "1/18": {dow:"월",t:"wkdy", comp:{gh:{unlisted:true},gd:{p:80000,n:7},hu:{p:120000,n:22,approx:true},bw:{p:151300,r:"na"},as:{p:65700,n:2},gogoB:{p:88000,n:12}}, our:{ourN:12,cur:110000}},
+  "1/19": {dow:"화",t:"wkdy", comp:{gh:{unlisted:true},gd:{p:80000,n:8},hu:{p:120000,n:24,approx:true},bw:{p:151300,r:"na"},as:{p:65700,n:3},gogoB:{p:83000,n:17,approx:true}}, our:{ourN:12,cur:110000}},
   "1/20": {dow:"수",t:"wkdy", comp:{gh:{unlisted:true},gd:{p:70000,n:8},hu:{p:120000,n:27,approx:true},bw:{p:151300,r:"na"},as:{p:null,r:"so"},gogoB:{p:83000,n:15}}, our:{ourN:13,cur:110000}},
   "1/21": {dow:"목",t:"wkdy", comp:{gh:{unlisted:true},gd:{p:160001,n:6},hu:{p:140000,n:25,approx:true},bw:{p:272000,r:"na"},as:{p:94500,n:1},gogoB:{p:129000,n:5}}, our:{ourN:13,cur:250000}},
-  "1/22": {dow:"금",t:"wknd", comp:{gh:{unlisted:true},gd:{p:160001,n:5},hu:{p:200000,n:5},bw:{p:304000,r:"na"},as:{p:135000,n:1},gogoB:{p:null,r:"so"}}, our:{ourN:13,cur:250000}},
-  "1/23": {dow:"토",t:"wknd", comp:{gh:{unlisted:true},gd:{p:180000,n:2},hu:{p:200000,n:6},bw:{p:304000,r:"na"},as:{p:null,r:"so"},gogoB:{p:null,r:"so"}}, our:{ourN:13,cur:250000}},
-  "1/24": {dow:"일",t:"wknd", comp:{gh:{unlisted:true},gd:{p:140000,n:7},hu:{p:180000,n:14},bw:{p:279000,r:"na"},as:{p:null,r:"so"},gogoB:{p:null,r:"so"}}, our:{ourN:13,cur:250000}},
-  "1/25": {dow:"월",t:"wkdy", comp:{gh:{unlisted:true},gd:{p:80000,n:8},hu:{p:120000,n:26,approx:true},bw:{p:161500,r:"na"},as:{p:65700,n:2},gogoB:{p:88000,n:16,approx:true}}, our:{ourN:13,cur:250000}},
-  "1/26": {dow:"화",t:"wkdy", comp:{gh:{unlisted:true},gd:{p:80000,n:8},hu:{p:120000,n:24,approx:true},bw:{p:161500,r:"na"},as:{p:65700,n:2},gogoB:{p:88000,n:13}}, our:{ourN:13,cur:250000}},
-  "1/27": {dow:"수",t:"wkdy", comp:{gh:{unlisted:true},gd:{p:70000,n:8},hu:{p:120000,n:27,approx:true},bw:{p:183600,r:"na"},as:{p:65700,n:2},gogoB:{p:88000,n:14}}, our:{ourN:13,cur:250000}},
-  "1/28": {dow:"목",t:"wkdy", comp:{gh:{unlisted:true},gd:{p:80000,n:8},hu:{p:120000,n:24,approx:true},bw:{p:183600,r:"na"},as:{p:65700,n:1},gogoB:{p:88000,n:11}}, our:{ourN:13,cur:250000}},
-  "1/29": {dow:"금",t:"wknd", comp:{gh:{unlisted:true},gd:{p:100000,n:8},hu:{p:160000,n:23,approx:true},bw:{p:237150,r:"na"},as:{p:119000,n:3},gogoB:{p:129000,n:8}}, our:{ourN:13,cur:250000}},
-  "1/30": {dow:"토",t:"wknd", comp:{gh:{unlisted:true},gd:{p:120000,n:8},hu:{p:180000,n:16},bw:{p:366350,r:"na"},as:{p:119000,n:1},gogoB:{p:null,r:"so"}}, our:{ourN:13,cur:250000}},
-  "1/31": {dow:"일",t:"wknd", comp:{gh:{unlisted:true},gd:{p:80000,n:7},hu:{p:120000,n:22,approx:true},bw:{p:204850,r:"na"},as:{p:null,r:"so"},gogoB:{p:100000,n:8}}, our:{ourN:13,cur:110000}},
+  "1/22": {dow:"금",t:"wknd", comp:{gh:{unlisted:true},gd:{p:160001,n:5},hu:{p:200000,n:5},bw:{p:304000,r:"na"},as:{p:135000,n:1},gogoB:{p:null,r:"so"}}, our:{ourN:12,cur:200000,priceNote:"1/2 확인 250,000→200,000(변경일 모름 — 직전 캡처 11/2)"}},
+  "1/23": {dow:"토",t:"wknd", comp:{gh:{unlisted:true},gd:{p:180000,n:2},hu:{p:200000,n:6},bw:{p:304000,r:"na"},as:{p:null,r:"so"},gogoB:{p:null,r:"so"}}, our:{ourN:13,cur:200000,priceNote:"1/2 확인 250,000→200,000(변경일 모름 — 직전 캡처 11/2)"}},
+  "1/24": {dow:"일",t:"wknd", comp:{gh:{unlisted:true},gd:{p:140000,n:7},hu:{p:180000,n:14},bw:{p:279000,r:"na"},as:{p:null,r:"so"},gogoB:{p:null,r:"so"}}, our:{ourN:13,cur:120000,priceNote:"1/2 확인 250,000→120,000(변경일 모름 — 직전 캡처 11/2)"}},
+  "1/25": {dow:"월",t:"wkdy", comp:{gh:{unlisted:true},gd:{p:80000,n:8},hu:{p:120000,n:26,approx:true},bw:{p:161500,r:"na"},as:{p:65700,n:2},gogoB:{p:88000,n:16,approx:true}}, our:{ourN:13,cur:120000,priceNote:"1/2 확인 250,000→120,000(변경일 모름 — 직전 캡처 11/2)"}},
+  "1/26": {dow:"화",t:"wkdy", comp:{gh:{unlisted:true},gd:{p:80000,n:8},hu:{p:120000,n:24,approx:true},bw:{p:161500,r:"na"},as:{p:65700,n:2},gogoB:{p:88000,n:13}}, our:{ourN:13,cur:120000,priceNote:"1/2 확인 250,000→120,000(변경일 모름 — 직전 캡처 11/2)"}},
+  "1/27": {dow:"수",t:"wkdy", comp:{gh:{unlisted:true},gd:{p:70000,n:8},hu:{p:120000,n:27,approx:true},bw:{p:183600,r:"na"},as:{p:65700,n:2},gogoB:{p:88000,n:14}}, our:{ourN:13,cur:120000,priceNote:"1/2 확인 250,000→120,000(변경일 모름 — 직전 캡처 11/2)"}},
+  "1/28": {dow:"목",t:"wkdy", comp:{gh:{unlisted:true},gd:{p:80000,n:8},hu:{p:120000,n:24,approx:true},bw:{p:183600,r:"na"},as:{p:65700,n:1},gogoB:{p:88000,n:11}}, our:{ourN:13,cur:120000,priceNote:"1/2 확인 250,000→120,000(변경일 모름 — 직전 캡처 11/2)"}},
+  "1/29": {dow:"금",t:"wknd", comp:{gh:{unlisted:true},gd:{p:100000,n:8},hu:{p:160000,n:23,approx:true},bw:{p:237150,r:"na"},as:{p:119000,n:3},gogoB:{p:129000,n:8}}, our:{ourN:13,cur:200000,priceNote:"1/2 확인 250,000→200,000(변경일 모름 — 직전 캡처 11/2)"}},
+  "1/30": {dow:"토",t:"wknd", comp:{gh:{unlisted:true},gd:{p:120000,n:8},hu:{p:180000,n:16},bw:{p:366350,r:"na"},as:{p:119000,n:1},gogoB:{p:null,r:"so"}}, our:{ourN:13,cur:200000,priceNote:"1/2 확인 250,000→200,000(변경일 모름 — 직전 캡처 11/2)"}},
+  "1/31": {dow:"일",t:"wknd", comp:{gh:{unlisted:true},gd:{p:80000,n:7},hu:{p:120000,n:22,approx:true},bw:{p:204850,r:"na"},as:{p:null,r:"so"},gogoB:{p:100000,n:8}}, our:{ourN:12,cur:110000}},
   "2/1": {dow:"월",t:"wkdy", comp:{gh:{unlisted:true},gd:{p:80000,n:8},hu:{p:120000,n:28,approx:true},bw:{p:151300,r:"na"},as:{p:67500,n:1},gogoB:{p:88000,n:16,approx:true}}},
   "2/2": {dow:"화",t:"wkdy", comp:{gh:{unlisted:true},gd:{p:80000,n:8},hu:{p:120000,n:25,approx:true},bw:{p:151300,r:"na"},as:{p:67500,n:2},gogoB:{p:88000,n:9}}},
   "2/3": {dow:"수",t:"wkdy", comp:{gh:{unlisted:true},gd:{p:80000,n:8},hu:{p:120000,n:27,approx:true},bw:{p:172550,r:"na"},as:{p:67500,n:3},gogoB:{p:88000,n:14}}},
@@ -4394,6 +4394,19 @@ const MKT_SNAPS_PM = {
   }
 };
 const OUR_SNAPS_PM = {
+  "2027-01-02": {   // 부킹 관리자 캘린더 1/3 01:43 캡처(자정 넘김 → 스캔 기준일 1/2 저녁 키, SNAP_DAY 규칙) · 1/3~1/31(29일). 1/3~1/16(D+14)은 매일 범위, 1/17~1/31은 1월 기준선(ASOF_OURS_FAR=1/2) — OUR_SNAPS_FAR 객체는 없어 같은 캡처라 이 저녁 키에 함께(12/6 선례). oth=13−n−bk.
+    //   직전 우리 스냅샷: 1/3~1/8 12/10 저녁, 1/9 12/10 아침, 1/10~1/31 11/2 아침(그 뒤 캡처에 없던 날). 가격 변경일은 모름 → priceNote "1/2 확인".
+    "1/3":{n:6,bk:3,oth:4,cur:100000,priceNote:"1/2 확인 110,000→100,000(변경일 모름 — 직전 캡처 12/10 저녁)"}, "1/4":{n:4,bk:9,oth:0,cur:120000,priceNote:"1/2 확인 110,000→120,000(변경일 모름 — 직전 캡처 12/10 저녁)"}, "1/5":{n:8,bk:5,oth:0,cur:110000},
+    "1/6":{n:8,bk:4,oth:1,cur:110000}, "1/7":{n:13,bk:0,oth:0,cur:90000,priceNote:"1/2 확인 170,000→90,000(변경일 모름 — 직전 캡처 12/10 저녁)"}, "1/8":{n:11,bk:2,oth:0,cur:200000,priceNote:"1/2 확인 280,000→200,000(변경일 모름 — 직전 캡처 12/10 저녁)",note:"부킹 bk 5→2(취소 — 직전 캡처 12/10 저녁)"},
+    "1/9":{n:11,bk:2,oth:0,cur:200000,priceNote:"1/2 확인 370,000→200,000(변경일 모름 — 직전 캡처 12/10)",note:"부킹 bk 8→2(취소 — 직전 캡처 12/10)"}, "1/10":{n:12,bk:1,oth:0,cur:220000,priceNote:"1/2 확인 110,000→220,000(변경일 모름 — 직전 캡처 11/2)"}, "1/11":{n:11,bk:2,oth:0,cur:110000},
+    "1/12":{n:13,bk:0,oth:0,cur:110000}, "1/13":{n:11,bk:2,oth:0,cur:110000}, "1/14":{n:9,bk:3,oth:1,cur:110000},
+    "1/15":{n:10,bk:2,oth:1,cur:150000}, "1/16":{n:9,bk:4,oth:0,cur:250000}, "1/17":{n:9,bk:4,oth:0,cur:110000},
+    "1/18":{n:12,bk:1,oth:0,cur:110000}, "1/19":{n:12,bk:0,oth:1,cur:110000}, "1/20":{n:13,bk:0,oth:0,cur:110000},
+    "1/21":{n:13,bk:0,oth:0,cur:250000}, "1/22":{n:12,bk:1,oth:0,cur:200000,priceNote:"1/2 확인 250,000→200,000(변경일 모름 — 직전 캡처 11/2)"}, "1/23":{n:13,bk:0,oth:0,cur:200000,priceNote:"1/2 확인 250,000→200,000(변경일 모름 — 직전 캡처 11/2)"},
+    "1/24":{n:13,bk:0,oth:0,cur:120000,priceNote:"1/2 확인 250,000→120,000(변경일 모름 — 직전 캡처 11/2)"}, "1/25":{n:13,bk:0,oth:0,cur:120000,priceNote:"1/2 확인 250,000→120,000(변경일 모름 — 직전 캡처 11/2)"}, "1/26":{n:13,bk:0,oth:0,cur:120000,priceNote:"1/2 확인 250,000→120,000(변경일 모름 — 직전 캡처 11/2)"},
+    "1/27":{n:13,bk:0,oth:0,cur:120000,priceNote:"1/2 확인 250,000→120,000(변경일 모름 — 직전 캡처 11/2)"}, "1/28":{n:13,bk:0,oth:0,cur:120000,priceNote:"1/2 확인 250,000→120,000(변경일 모름 — 직전 캡처 11/2)"}, "1/29":{n:13,bk:0,oth:0,cur:200000,priceNote:"1/2 확인 250,000→200,000(변경일 모름 — 직전 캡처 11/2)"},
+    "1/30":{n:13,bk:0,oth:0,cur:200000,priceNote:"1/2 확인 250,000→200,000(변경일 모름 — 직전 캡처 11/2)"}, "1/31":{n:12,bk:1,oth:0,cur:110000}
+  },
   "2026-10-25": {   // Sirvoy 10/25 21:59 캡처 · 37일(10/25~11/30). 가격은 10/25~10/28만 표시, 나머지 cur:null
     "10/25":{n:1,cur:88000}, "10/26":{n:9,cur:88000}, "10/27":{n:9,cur:99000}, "10/28":{n:12,cur:99000}, "10/29":{n:10,cur:null},
     "10/30":{n:10,cur:null}, "10/31":{n:9,cur:null}, "11/1":{n:9,cur:null}, "11/2":{n:12,cur:null}, "11/3":{n:11,cur:null},
@@ -4610,6 +4623,10 @@ const SNAP_DAY = (function(){
   const last=ks[ks.length-1]; return (last && last<TODAY_KST && last===isoShift(TODAY_KST,-1)) ? last : TODAY_KST;
 })();
 const PM_MKT = MKT_SNAPS_PM[SNAP_DAY]||null, PM_OUR = OUR_SNAPS_PM[SNAP_DAY]||null;
+// 우리 최신 캡처(2027-01-03) — 오늘 저녁 캡처가 없는데 최신 아침(OUR_CUR)보다 새 저녁 캡처가 있으면(예: 1/3 01:43 캡처를 1/2 저녁 키로 넣은 뒤 1/3 아침 시장 스캔이 먼저 들어온 경우)
+//     잔여·가격·3일 판매는 그 저녁 캡처를 최신으로 쓴다. 오늘 판매(어제 마지막→지금)는 그대로.
+const OUR_LATE_K = (function(){ if(PM_OUR) return null; const ks=Object.keys(OUR_SNAPS_PM).filter(function(k){ return k<=SNAP_DAY && (!OUR_CUR || k>=OUR_CUR); }).sort(); return ks[ks.length-1]||null; })();
+const OUR_LATE = OUR_LATE_K ? OUR_SNAPS_PM[OUR_LATE_K] : null;
 // 저녁만 있고 그날 아침 스냅샷이 없는 날(예: 11/30) — 비교 기준은 그 전 마지막 스냅샷, 화면에 "아침 없음" 표기
 function noAmTag(pm, am){ return pm && !am[SNAP_DAY] ? ' <span class="dc-na" title="'+mdShort(SNAP_DAY)+' 아침 스냅샷 없음 — 그 전 마지막 스냅샷과 비교">(아침 없음)</span>' : ''; }
 function gapTag(n,base){ return n!=null && n!==base ? ' ('+n+'일)' : ''; }
@@ -4618,18 +4635,19 @@ function snapGap(a,b){ const d=dayDiff(a.k,b.k); return d>=2 ? d+(b.pm?0.5:0)-(a
 
 // (a) 우리 3일 판매 = 3일 전에 가장 가까운 아침 스냅샷 잔여 − 최신 아침 잔여
 function our3(md){
-  const cur=OUR_CUR && OUR_SNAPS[OUR_CUR][md];
+  const lateS = OUR_LATE && OUR_LATE[md], curK = lateS ? OUR_LATE_K : OUR_CUR;
+  const cur = lateS || (OUR_CUR && OUR_SNAPS[OUR_CUR][md]);
   if(!cur || cur.n==null) return null;
-  const target=isoShift(OUR_CUR,-3); let best=null;
+  const target=isoShift(curK,-3); let best=null;
   AM_OUR.forEach(function(k){
-    if(k>=OUR_CUR) return;
+    if(k>=curK && !(lateS && k===curK)) return;
     const s=OUR_SNAPS[k][md]; if(!s || s.n==null) return;
     const d=Math.abs(dayDiff(k,target));
     if(!best || d<best.d || (d===best.d && k<best.k)) best={k:k,d:d};
   });
   if(!best) return null;
   const pn=OUR_SNAPS[best.k][md].n;
-  return {sold:pn-cur.n, gap:dayDiff(best.k,OUR_CUR), from:best.k, prevN:pn, curN:cur.n};
+  return {sold:pn-cur.n, gap:dayDiff(best.k,curK)+(lateS?0.5:0), from:best.k, prevN:pn, curN:cur.n};
 }
 function our3Txt(o){ if(!o) return '·'; return (o.sold<0 ? '취소 +'+(-o.sold) : o.sold+'실')+gapTag(o.gap,3); }
 // 두 스냅샷 행 사이 증감(정확값끼리만). 음수=팔림, 양수=풀림, null=미확인
@@ -4760,7 +4778,7 @@ function priceyCheck(cur,o3,m){
 function decideDay(iso){
   const md=mdShort(iso), D=dayDiff(TODAY_KST,iso), cat=dayCat(iso), ev=isEventDay(iso);
   const tr=(TRACK[md]||{}).our||null, os=OUR_CUR && OUR_SNAPS[OUR_CUR][md];
-  const po = PM_OUR && PM_OUR[md];   // 오늘 저녁 우리 스냅샷이 있으면 잔여·가격은 저녁 값 우선
+  const po = (PM_OUR && PM_OUR[md]) || (OUR_LATE && OUR_LATE[md]);   // 오늘 저녁(없으면 최신 아침보다 새 저녁 캡처 OUR_LATE) 우리 스냅샷이 있으면 잔여·가격은 저녁 값 우선
   const closed = !!(po && isClosedNote(po.curNote));   // 판매마감(Sirvoy에서 닫음): 잔여를 아침 값으로 되돌리지 않고, 판매로도 세지 않는다. "완판"(n:0)은 판매로 센다
   const rem = closed ? null : po && po.n!=null ? po.n : (os && os.n!=null ? os.n : (tr && tr.ourN!=null ? tr.ourN : null));
   const cur = po && po.cur!=null ? po.cur : (tr && tr.cur!=null ? tr.cur : null);   // 우리 현재가 = TRACK 저장값(스냅샷에 가격이 없으면 null 그대로 → "가격 미확인")
@@ -4947,15 +4965,15 @@ function renderDecHead(){
       +(o.from ? '<b title="숙박일별 잔여 감소 합 — 여러 박 예약은 박마다 셈">'+o.sold+'실·박</b>'+(o.cancel?' <span class="dc-free" title="'+o.cdays.join(' ')+'">(취소 +'+o.cancel+')</span>':'')+(o.days.length?' <span class="dc-na">— '+top3(o.days.slice())+'</span>':'')+(o.old&&o.old.length?' <span class="dc-na">· '+o.old.join(' ')+'</span>':'') : '<span class="dc-na">비교할 캡처 없음</span>')+'</td></tr>';
   };
   let o3sold=0, o3n=0;
-  Object.keys(OUR_SNAPS[OUR_CUR]||{}).forEach(function(md){ if(!fut(md)) return; const o=our3(md); if(o){ o3n++; if(o.sold>0) o3sold+=o.sold; } });
+  Object.keys(OUR_LATE||OUR_SNAPS[OUR_CUR]||{}).forEach(function(md){ if(!fut(md)) return; const o=our3(md); if(o){ o3n++; if(o.sold>0) o3sold+=o.sold; } });
   const near=DEC_DAYS.filter(function(iso){ return dayDiff(TODAY_KST,iso)<=DEC_CFG.horizon; }).map(function(iso){ return DECIDE[mdShort(iso)]; });
   const remSum=near.reduce(function(s,j){ return s+(j.rem||0); },0), capSum=near.reduce(function(s,j){ return s+(j.rem!=null?j.cap:0); },0);
   const soldOut=near.filter(function(j){ return j.rem===0; }).map(function(j){ return j.md; });
   const most=near.filter(function(j){ return j.rem!=null && j.rem>0; }).map(function(j){ return {md:j.md, n:j.rem}; });
-  let ou='<div class="sm-card"><div class="sm-h">우리 숙소'+(PM_OUR?' <span class="dc-na">지금 = '+mdShort(SNAP_DAY)+' 저녁</span>'+noAmTag(PM_OUR,OUR_SNAPS):'')+'</div><table class="sm-t"><tbody>'
+  let ou='<div class="sm-card"><div class="sm-h">우리 숙소'+(PM_OUR?' <span class="dc-na">지금 = '+mdShort(SNAP_DAY)+' 저녁</span>'+noAmTag(PM_OUR,OUR_SNAPS):OUR_LATE?' <span class="dc-na">잔여·가격 = '+mdShort(OUR_LATE_K)+' 저녁 캡처</span>':'')+'</div><table class="sm-t"><tbody>'
     +ourLine('오늘 판매',oT)+ourLine('어제 판매',oY)
     +'<tr><th>최근 3일 판매</th><td><b>'+o3sold+'실·박</b> <span class="dc-na">('+o3n+'일 합)</span></td></tr>'
-    +'<tr><th>남은 방 (오늘~D+'+DEC_CFG.horizon+')</th><td><b>'+remSum+'</b> / '+capSum+'실'+(PM_OUR?' <span class="dc-na">(저녁 기준)</span>':'')+'</td></tr>'
+    +'<tr><th>남은 방 (오늘~D+'+DEC_CFG.horizon+')</th><td><b>'+remSum+'</b> / '+capSum+'실'+(PM_OUR||OUR_LATE?' <span class="dc-na">(저녁 기준)</span>':'')+'</td></tr>'
     +'<tr><th>완판 날짜</th><td>'+(soldOut.length?soldOut.join(' · '):'없음')+'</td></tr>'
     +'<tr><th>많이 남은 날</th><td>'+top3(most)+'</td></tr>'
     +'</tbody></table></div>';
